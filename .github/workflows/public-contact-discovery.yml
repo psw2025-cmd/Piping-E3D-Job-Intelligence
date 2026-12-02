@@ -39,6 +39,7 @@ jobs:
           job-contact-discovery scan \
             --registry config/employers_master_verified.yaml \
             --registry config/employer_registry.yaml \
+            --registry config/employer_registry.d/maharashtra-piping-epc.yaml \
             --registry config/recruiters.yaml \
             --output "tmp/official-hiring-contacts/shard-${{ matrix.shard }}" \
             --shard-index "${{ matrix.shard }}" \

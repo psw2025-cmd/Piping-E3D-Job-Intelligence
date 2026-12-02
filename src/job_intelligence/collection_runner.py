@@ -105,9 +105,71 @@ def _delete_evidence(
         )
 
 
+_IGNORED_CONTACT_PREFIXES = (
+    "noreply",
+    "no-reply",
+    "no_reply",
+    "donotreply",
+    "do-not-reply",
+    "do_not_reply",
+    "mailer-daemon",
+    "postmaster",
+    "privacy",
+    "gdpr",
+    "dpo",
+    "legal",
+    "compliance",
+    "webmaster",
+)
+_PREFERRED_CONTACT_KEYWORDS = (
+    "career",
+    "recruit",
+    "talent",
+    "hiring",
+    "hr",
+    "jobs",
+    "job",
+    "resume",
+    "cv",
+    "staffing",
+    "apply",
+)
+
+
+def _extract_job_contact_email(description: str) -> str:
+    if not description or "@" not in description:
+        return ""
+    from .public_contacts import extract_emails
+
+    extracted = extract_emails(description, html_content=False)
+    candidates: list[tuple[int, str]] = []
+    for email in extracted:
+        local, _, domain = email.partition("@")
+        if not local or not domain or domain in {"example.com", "example.org", "test.com"}:
+            continue
+        if any(local.startswith(prefix) for prefix in _IGNORED_CONTACT_PREFIXES):
+            continue
+        priority = 0 if any(tok in local for tok in _PREFERRED_CONTACT_KEYWORDS) else 1
+        candidates.append((priority, email))
+    if not candidates:
+        return ""
+    candidates.sort()
+    return candidates[0][1]
+
+
 def _prepare_jobs(spec: SourceSpec, jobs: list[JobRecord], config_dir: Path) -> None:
     for job in jobs:
         job.source_name = job.source_name or spec.name
+        if not job.recruiter_email and job.description:
+            extracted_email = _extract_job_contact_email(job.description)
+            if extracted_email:
+                job.recruiter_email = extracted_email
+                job.contact_confidence = (
+                    job.contact_confidence or "PUBLIC_UNVERIFIED"
+                )
+                job.contact_source_url = (
+                    job.contact_source_url or job.source_url or job.apply_url
+                )
         result = score_job(job, config_dir=config_dir)
         job.match_score = result.score
         job.priority = result.priority

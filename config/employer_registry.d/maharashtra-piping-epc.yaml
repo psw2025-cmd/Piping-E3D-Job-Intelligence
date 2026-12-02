@@ -1,0 +1,161 @@
+schema_version: 1
+verified_at: 2026-12-02
+status: maharashtra_priority_epc_registry
+
+employers:
+  - company: Assystem
+    priority: 1
+    region: Navi Mumbai, Maharashtra
+    official_careers_url: https://jobs.smartrecruiters.com/ASSYSTEM/
+    public_job_url: https://jobs.smartrecruiters.com/ASSYSTEM/
+    public_job_host: jobs.smartrecruiters.com
+    ats_type: smartrecruiters
+    status: connector_planned
+    source_ids: []
+    notes: Navi Mumbai office (acquired STUP & L&TIEL); live piping stress/design roles on SmartRecruiters.
+
+  - company: Arcadis
+    priority: 1
+    region: Navi Mumbai, Maharashtra
+    official_careers_url: https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+    public_job_url: https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+    public_job_host: ebcs.fa.em2.oraclecloud.com
+    ats_type: oracle_hcm
+    status: connector_planned
+    source_ids: []
+    notes: Aurum Q Parc, Navi Mumbai; live Piping Designer roles on Oracle HCM.
+
+  - company: WSP
+    priority: 1
+    region: Mumbai, Maharashtra
+    official_careers_url: https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001
+    public_job_url: https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001
+    public_job_host: emit.fa.ca3.oraclecloud.com
+    ats_type: oracle_hcm
+    status: connector_planned
+    source_ids: []
+    notes: Mumbai office; live Senior Engineer - Piping roles on Oracle HCM.
+
+  - company: Stantec
+    priority: 1
+    region: Pune, Maharashtra
+    official_careers_url: https://hdhl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+    public_job_url: https://hdhl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+    public_job_host: hdhl.fa.us6.oraclecloud.com
+    ats_type: oracle_hcm
+    status: connector_planned
+    source_ids: []
+    notes: Pune, Maharashtra office; live Process Piping Designer roles on Oracle HCM.
+
+  - company: Victaulic
+    priority: 1
+    region: Mumbai, Maharashtra
+    official_careers_url: https://victaulic.wd1.myworkdayjobs.com/en-US/victaulic_careers
+    public_job_url: https://victaulic.wd1.myworkdayjobs.com/en-US/victaulic_careers
+    public_job_host: victaulic.wd1.myworkdayjobs.com
+    ats_type: workday
+    status: connector_planned
+    source_ids: []
+    notes: Mumbai office; live Piping Coordinator roles on Workday.
+
+  - company: Tecnimont India
+    priority: 1
+    region: Mumbai and Navi Mumbai, Maharashtra
+    official_careers_url: https://careers.tecnimont.in/tecnimont/jobslist
+    public_job_host: careers.tecnimont.in
+    ats_type: public_html
+    status: connector_planned
+    source_ids: []
+    notes: Malad West (Mumbai) & Airoli (Navi Mumbai); active piping layout and SP3D/E3D roles.
+
+  - company: thyssenkrupp Uhde India
+    priority: 1
+    region: Mumbai and Pune, Maharashtra
+    official_careers_url: https://www.thyssenkrupp-uhde.com/india/en/career/current-vacancies
+    public_job_host: www.thyssenkrupp-uhde.com
+    ats_type: public_html
+    status: connector_planned
+    source_ids: []
+    notes: Vikhroli West (Mumbai) & Pune; active PDMS/E3D/SP3D and piping engineering roles.
+
+  - company: SSOE Group India
+    priority: 1
+    region: Mumbai, Maharashtra
+    official_careers_url: https://indcareers-ssoe.icims.com/
+    public_job_host: indcareers-ssoe.icims.com
+    ats_type: icims
+    status: connector_planned
+    source_ids: []
+    notes: Mumbai office; active Senior Piping Designer and Piping Designer roles on iCIMS.
+
+  - company: Toyo Engineering India
+    priority: 1
+    region: Mumbai, Maharashtra
+    official_careers_url: https://www.toyo-eng.com/in/en/careers/
+    status: official_site_verified
+    source_ids: []
+    notes: Kanjurmarg East, Mumbai EPC piping hub.
+
+  - company: Tata Consulting Engineers
+    priority: 1
+    region: Navi Mumbai and Pune, Maharashtra
+    official_careers_url: https://www.tce.co.in/careers/
+    status: official_site_verified
+    source_ids: []
+    notes: Navi Mumbai & Pune multi-discipline EPC piping engineering consultancy.
+
+  - company: Neilsoft
+    priority: 2
+    region: Pune, Maharashtra
+    official_careers_url: https://neilsoft.com/careers/
+    status: official_site_verified
+    source_ids: []
+    notes: Pune engineering services firm hiring AVEVA E3D, PDMS, and AutoCAD Plant 3D piping engineers.
+
+  - company: Praj Industries
+    priority: 2
+    region: Pune, Maharashtra
+    official_careers_url: https://www.praj.net/careers/
+    status: official_site_verified
+    source_ids: []
+    notes: Pune process plant & bioenergy EPC hiring piping design and stress engineers.
+
+  - company: Thermax
+    priority: 2
+    region: Pune, Maharashtra
+    official_careers_url: https://www.thermaxglobal.com/careers/
+    status: official_site_verified
+    source_ids: []
+    notes: Pune energy & process plant EPC hiring piping and layout engineers.
+
+  - company: Mott MacDonald
+    priority: 2
+    region: Mumbai and Navi Mumbai, Maharashtra
+    official_careers_url: https://www.mottmac.com/careers
+    status: official_site_verified
+    source_ids: []
+    notes: Mumbai/Navi Mumbai engineering consultancy.
+
+  - company: JNK India
+    priority: 2
+    region: Thane and Mumbai, Maharashtra
+    official_careers_url: https://www.jnkindia.com/careers/
+    status: official_site_verified
+    source_ids: []
+    notes: Thane/Mumbai heating equipment & process plant EPC hiring piping & layout engineers.
+
+  - company: John Cockerill India
+    priority: 2
+    region: Mumbai and Taloja, Navi Mumbai, Maharashtra
+    official_careers_url: https://johncockerill.com/en/careers/
+    status: official_site_verified
+    source_ids: []
+    notes: Mumbai & Taloja industrial plant engineering hiring piping designers.
+
+  - company: Damodhartech International
+    priority: 2
+    region: CBD Belapur, Navi Mumbai, Maharashtra
+    official_careers_url: https://www.damodhartech.com/careers/
+    status: official_site_verified
+    source_ids: []
+    notes: CBD Belapur, Navi Mumbai engineering consultancy hiring piping engineers.

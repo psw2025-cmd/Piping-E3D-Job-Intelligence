@@ -107,9 +107,34 @@ def collect_sitemap(
     )
 
     evidence: list[EvidenceArtifact] = []
-    page_urls: list[str] = []
+    priority_urls: list[str] = []
+    other_urls: list[str] = []
+    seen_page_urls: set[str] = set()
+    max_candidates = max(max_items, min(max_items * 10, 3000))
     sitemap_queue = deque([root_url])
     seen_sitemaps: set[str] = set()
+    priority_tokens = (
+        "piping",
+        "pipe-",
+        "-pipe",
+        "e3d",
+        "pdms",
+        "sp3d",
+        "s3d",
+        "smart3d",
+        "smart-3d",
+        "smartplant",
+        "plant-layout",
+        "plant-design",
+        "pipe-support",
+        "pipe-stress",
+        "caesar",
+        "autopipe",
+        "cadworx",
+        "isometric",
+        "plot-plan",
+        "aveva",
+    )
 
     while sitemap_queue and len(seen_sitemaps) < max_sitemaps:
         sitemap_url = sitemap_queue.popleft()
@@ -142,21 +167,31 @@ def collect_sitemap(
                 page_url = _child_text(entry, "loc")
                 if (
                     page_url
+                    and page_url not in seen_page_urls
                     and _is_allowed_url(page_url, domains)
                     and _matches_patterns(page_url, patterns)
                 ):
-                    page_urls.append(page_url)
-                    if len(page_urls) >= max_items:
+                    seen_page_urls.add(page_url)
+                    lowered_url = page_url.lower()
+                    if any(token in lowered_url for token in priority_tokens):
+                        priority_urls.append(page_url)
+                    elif len(other_urls) < max_items:
+                        other_urls.append(page_url)
+                    if (
+                        len(priority_urls) >= max_items
+                        or len(seen_page_urls) >= max_candidates
+                    ):
                         break
         else:
             raise ValueError(
                 f"source {spec.source_id!r} returned unsupported sitemap root {root_name!r}"
             )
-        if len(page_urls) >= max_items:
+        if len(priority_urls) >= max_items or len(seen_page_urls) >= max_candidates:
             break
 
+    page_urls = (priority_urls + other_urls)[:max_items]
     jobs = []
-    for page_url in page_urls[:max_items]:
+    for page_url in page_urls:
         if len(jobs) >= max_items:
             break
         if not robots.can_fetch(page_url):
