@@ -53,6 +53,7 @@ jobs:
           mkdir -p output/source-discovery docs
           python scripts/discover_official_sources.py \
             --registry config/employer_registry.yaml \
+            --registry config/employer_registry.d/maharashtra-piping-epc.yaml \
             --registry config/employer_registry.d/verified-discovery-batch-001.yaml \
             --base-sources config/sources.yaml \
             --report-json docs/LATEST_OFFICIAL_SOURCE_DISCOVERY.json \

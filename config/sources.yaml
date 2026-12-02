@@ -32,13 +32,26 @@ sources:
   - plant design
   - e3d
   - aveva e3d
+  - aveva
   - pdms
   - sp3d
+  - s3d
+  - smart3d
   - smart 3d
   - smartplant 3d
+  - pds
   - pipe support
+  - pipe stress
   - piping stress
+  - caesar ii
+  - autopipe
+  - cadworx
+  - plant 3d
   - piping materials
+  - piping specification
+  - isometric
+  - plot plan
+  - equipment layout
   - 3d model
   location_terms: []
   timeout_seconds: 30
@@ -81,12 +94,13 @@ sources:
   - smart 3d
   - plant layout
   - pipe support
+  - pipe stress
   include_terms: *id001
   location_terms: []
   enabled: true
   profile_filter: true
   timeout_seconds: 30
-  rate_limit_per_minute: 30
+  rate_limit_per_minute: 12
   max_response_bytes: 5000000
   max_items: 250
   max_scan_items: 3000
@@ -110,12 +124,13 @@ sources:
   - smart 3d
   - plant layout
   - pipe support
+  - pipe stress
   include_terms: *id001
   location_terms: []
   enabled: true
   profile_filter: true
   timeout_seconds: 30
-  rate_limit_per_minute: 30
+  rate_limit_per_minute: 12
   max_response_bytes: 5000000
   max_items: 250
   max_scan_items: 3000

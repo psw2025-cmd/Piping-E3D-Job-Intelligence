@@ -12,7 +12,12 @@ from .normalization import load_profile_taxonomy, normalize_location
 
 TARGET_CITIES = ("Mumbai", "Thane", "Navi Mumbai")
 ROLE = re.compile(
-    r"\b(piping|pipe layout|plant layout|e3d|pdms|sp3d|smartplant 3d)\b", re.IGNORECASE
+    r"\b("
+    r"piping|pipe layout|plant layout|plant design|pipe stress|pipe support|"
+    r"plot plan|equipment layout|isometric|e3d|pdms|sp3d|s3d|smartplant 3d|"
+    r"smart 3d|smart3d|caesar ii|autopipe|cadworx|plant 3d|aveva|pds"
+    r")\b",
+    re.IGNORECASE,
 )
 EXCLUDED_ROLE = re.compile(
     r"\b(electrical|civil|structural|instrumentation|software|sales|recruiter|accountant)\b",

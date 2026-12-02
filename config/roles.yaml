@@ -126,14 +126,61 @@ role_families:
   Piping CAD Lead:
     - piping cad lead
     - cad lead piping
+  Piping Stress Engineer:
+    - piping stress engineer
+    - senior piping stress engineer
+    - lead piping stress engineer
+    - pipe stress engineer
+    - stress engineer piping
+  Pipe Support Engineer:
+    - pipe support engineer
+    - piping support engineer
+    - pipe support designer
+    - piping support designer
+  Piping Material Engineer:
+    - piping material engineer
+    - piping materials engineer
+    - senior piping material engineer
+    - lead piping material engineer
+    - piping specification engineer
+  Piping Isometric Engineer:
+    - piping isometric engineer
+    - isometric designer
+    - piping mto engineer
+  Smart 3D Administrator:
+    - smart 3d administrator
+    - smartplant 3d administrator
+    - sp3d administrator
+    - s3d administrator
+    - 3d system administrator piping
+  Plant 3D / CADWorx Designer:
+    - plant 3d piping designer
+    - autocad plant 3d designer
+    - cadworx piping designer
+    - cadworx designer
+  BIM Piping Modeller:
+    - bim piping modeller
+    - bim piping modeler
+    - modeller bim piping
+    - revit piping designer
+  Chief Piping Engineer:
+    - chief piping engineer
+    - deputy chief engineer piping
+    - additional chief engineer piping
+    - staff engineer piping
 
 primary_skills:
   - AVEVA E3D
   - E3D
   - PDMS
   - SP3D
+  - S3D
   - SmartPlant 3D
   - PDS
+  - CAESAR II
+  - AutoPIPE
+  - CADWorx
+  - AutoCAD Plant 3D
   - Piping Layout
   - Plant Layout
   - Equipment Layout
@@ -161,11 +208,30 @@ software_aliases:
     - aveva pdms
   SP3D:
     - sp3d
+    - s3d
+    - smart3d
+    - smart 3d
     - smartplant 3d
     - smart plant 3d
   PDS:
     - pds
     - plant design system
+  CAESAR II:
+    - caesar ii
+    - caesar 2
+  AutoPIPE:
+    - autopipe
+  CADWorx:
+    - cadworx
+  AutoCAD Plant 3D:
+    - autocad plant 3d
+    - plant 3d
+  Bentley OpenPlant:
+    - openplant
+    - bentley openplant
+  Revit MEP:
+    - revit mep
+    - autodesk revit
   Navisworks:
     - navisworks
   SmartPlant Review:
@@ -283,4 +349,3 @@ negative_role_terms:
   - instrumentation engineer
   - sales engineer
   - data engineer
-  - piping material engineer only

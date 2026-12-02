@@ -96,6 +96,9 @@ def _validate_resolved_host(url: str) -> None:
             )
 
 
+_RETRYABLE_STATUSES = frozenset({429, 502, 503, 504})
+
+
 class SafeHttpClient:
     def __init__(
         self,
@@ -105,6 +108,9 @@ class SafeHttpClient:
         user_agent: str = DEFAULT_USER_AGENT,
         rate_limit_per_minute: int = 30,
         max_redirects: int = 5,
+        max_retries: int = 3,
+        retry_backoff_seconds: float = 2.0,
+        max_retry_wait_seconds: float = 30.0,
         allowed_domains: Iterable[str] | None = None,
         session: requests.Session | None = None,
     ) -> None:
@@ -116,10 +122,15 @@ class SafeHttpClient:
             raise ValueError("rate_limit_per_minute must be >= 1")
         if max_redirects < 0:
             raise ValueError("max_redirects must be >= 0")
+        if max_retries < 0:
+            raise ValueError("max_retries must be >= 0")
         self.timeout_seconds = timeout_seconds
         self.max_response_bytes = max_response_bytes
         self.user_agent = user_agent
         self.max_redirects = max_redirects
+        self.max_retries = max_retries
+        self.retry_backoff_seconds = max(0.0, retry_backoff_seconds)
+        self.max_retry_wait_seconds = max(0.0, max_retry_wait_seconds)
         self.allowed_domains = frozenset(
             str(domain).strip().lower()
             for domain in (allowed_domains or ())
@@ -137,6 +148,22 @@ class SafeHttpClient:
                 ),
                 "User-Agent": self.user_agent,
             }
+        )
+
+    def _retry_wait_seconds(
+        self, response: requests.Response, attempt: int
+    ) -> float:
+        retry_after = str(response.headers.get("retry-after", "")).strip()
+        if retry_after:
+            try:
+                parsed = float(retry_after)
+                if parsed >= 0:
+                    return min(parsed, self.max_retry_wait_seconds)
+            except ValueError:
+                pass
+        return min(
+            self.retry_backoff_seconds * (2**attempt),
+            self.max_retry_wait_seconds,
         )
 
     def _wait_for_rate_limit(self) -> None:
@@ -209,30 +236,42 @@ class SafeHttpClient:
 
         for redirect_count in range(self.max_redirects + 1):
             self._validate_target(current_url)
-            self._wait_for_rate_limit()
-            response = self.session.get(
-                current_url,
-                params=current_params,
-                timeout=self.timeout_seconds,
-                allow_redirects=False,
-                stream=True,
-            )
-            self._last_request_at = time.monotonic()
-            try:
-                location = response.headers.get("location")
-                if response.is_redirect or response.is_permanent_redirect:
-                    if not location:
-                        raise ValueError(f"redirect response has no Location: {response.url}")
-                    if redirect_count >= self.max_redirects:
-                        raise ValueError(
-                            f"too many redirects while fetching: {url}"
-                        )
-                    current_url = urljoin(response.url, location)
-                    current_params = None
-                    continue
-                return self._finalize(response, allowed_statuses=allowed)
-            finally:
-                response.close()
+            for attempt in range(self.max_retries + 1):
+                self._wait_for_rate_limit()
+                response = self.session.get(
+                    current_url,
+                    params=current_params,
+                    timeout=self.timeout_seconds,
+                    allow_redirects=False,
+                    stream=True,
+                )
+                self._last_request_at = time.monotonic()
+                try:
+                    location = response.headers.get("location")
+                    if response.is_redirect or response.is_permanent_redirect:
+                        if not location:
+                            raise ValueError(
+                                f"redirect response has no Location: {response.url}"
+                            )
+                        if redirect_count >= self.max_redirects:
+                            raise ValueError(
+                                f"too many redirects while fetching: {url}"
+                            )
+                        current_url = urljoin(response.url, location)
+                        current_params = None
+                        break
+                    if (
+                        response.status_code in _RETRYABLE_STATUSES
+                        and response.status_code not in allowed
+                        and attempt < self.max_retries
+                    ):
+                        wait = self._retry_wait_seconds(response, attempt)
+                        if wait > 0:
+                            time.sleep(wait)
+                        continue
+                    return self._finalize(response, allowed_statuses=allowed)
+                finally:
+                    response.close()
 
         raise ValueError(f"too many redirects while fetching: {url}")
 
@@ -249,38 +288,50 @@ class SafeHttpClient:
 
         for redirect_count in range(self.max_redirects + 1):
             self._validate_target(current_url)
-            self._wait_for_rate_limit()
-            if current_body is None:
-                response = self.session.get(
-                    current_url,
-                    timeout=self.timeout_seconds,
-                    allow_redirects=False,
-                    stream=True,
-                )
-            else:
-                response = self.session.post(
-                    current_url,
-                    json=current_body,
-                    timeout=self.timeout_seconds,
-                    allow_redirects=False,
-                    stream=True,
-                )
-            self._last_request_at = time.monotonic()
-            try:
-                location = response.headers.get("location")
-                if response.is_redirect or response.is_permanent_redirect:
-                    if not location:
-                        raise ValueError(f"redirect response has no Location: {response.url}")
-                    if redirect_count >= self.max_redirects:
-                        raise ValueError(
-                            f"too many redirects while posting: {url}"
-                        )
-                    current_url = urljoin(response.url, location)
-                    if response.status_code in {301, 302, 303}:
-                        current_body = None
-                    continue
-                return self._finalize(response, allowed_statuses=allowed)
-            finally:
-                response.close()
+            for attempt in range(self.max_retries + 1):
+                self._wait_for_rate_limit()
+                if current_body is None:
+                    response = self.session.get(
+                        current_url,
+                        timeout=self.timeout_seconds,
+                        allow_redirects=False,
+                        stream=True,
+                    )
+                else:
+                    response = self.session.post(
+                        current_url,
+                        json=current_body,
+                        timeout=self.timeout_seconds,
+                        allow_redirects=False,
+                        stream=True,
+                    )
+                self._last_request_at = time.monotonic()
+                try:
+                    location = response.headers.get("location")
+                    if response.is_redirect or response.is_permanent_redirect:
+                        if not location:
+                            raise ValueError(
+                                f"redirect response has no Location: {response.url}"
+                            )
+                        if redirect_count >= self.max_redirects:
+                            raise ValueError(
+                                f"too many redirects while posting: {url}"
+                            )
+                        current_url = urljoin(response.url, location)
+                        if response.status_code in {301, 302, 303}:
+                            current_body = None
+                        break
+                    if (
+                        response.status_code in _RETRYABLE_STATUSES
+                        and response.status_code not in allowed
+                        and attempt < self.max_retries
+                    ):
+                        wait = self._retry_wait_seconds(response, attempt)
+                        if wait > 0:
+                            time.sleep(wait)
+                        continue
+                    return self._finalize(response, allowed_statuses=allowed)
+                finally:
+                    response.close()
 
         raise ValueError(f"too many redirects while posting: {url}")
