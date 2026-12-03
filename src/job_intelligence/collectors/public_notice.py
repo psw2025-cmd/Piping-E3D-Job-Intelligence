@@ -193,17 +193,23 @@ def _extract_notice_links(html_text: str, page_url: str, spec: SourceSpec) -> li
     return notices
 
 
-def _extract_pdf_text(content: bytes, max_pages: int) -> str:
+def _extract_pdf_text(content: bytes, max_pages: int | None) -> str:
     reader = PdfReader(BytesIO(content))
     parts: list[str] = []
-    for page in list(reader.pages)[:max_pages]:
+    pages = list(reader.pages)
+    for page in (pages if max_pages is None else pages[:max_pages]):
         text = page.extract_text() or ""
         if text.strip():
             parts.append(text)
     return "\n".join(parts)
 
 
-def _extract_document_text(content: bytes, content_type: str, url: str, max_pages: int) -> str:
+def _extract_document_text(
+    content: bytes,
+    content_type: str,
+    url: str,
+    max_pages: int | None,
+) -> str:
     lowered_type = content_type.casefold()
     if "pdf" in lowered_type or urlsplit(url).path.casefold().endswith(".pdf"):
         return _extract_pdf_text(content, max_pages)
@@ -261,8 +267,8 @@ def collect_public_notice(
     respect_robots_txt: bool = True,
 ) -> CollectionResult:
     listing_url = spec.require_text("url")
-    max_items = spec.int_option("max_items", 100)
-    max_pdf_pages = spec.int_option("max_pdf_pages", 40)
+    max_items = spec.limit_option("max_items", 0)
+    max_pdf_pages = spec.limit_option("max_pdf_pages", 0)
     robots = _RobotsCache(
         client,
         enabled=respect_robots_txt,
@@ -284,7 +290,7 @@ def collect_public_notice(
     links = _extract_notice_links(listing_response.text, listing_response.url, spec)
     jobs: list[JobRecord] = []
     warnings: list[str] = []
-    for notice in links[:max_items]:
+    for notice in (links if max_items is None else links[:max_items]):
         document_text = ""
         if not robots.can_fetch(notice.url):
             warnings.append(f"notice blocked by robots.txt; listing retained: {notice.url}")

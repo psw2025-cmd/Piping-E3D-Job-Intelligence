@@ -78,3 +78,18 @@ def test_dates_deduplication_and_partial_report(tmp_path):
         "future_date_review",
     }
     assert "partial" in report and "incomplete coverage" in report
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Senior Plant Design Engineer",
+        "Smart 3D Designer",
+        "Pipe Support Engineer",
+        "3D Model Coordinator",
+    ],
+)
+def test_expanded_role_titles_are_included(title: str) -> None:
+    result = build_shortlist([job(title=title)], CONFIG, now=NOW)
+    assert len(result) == 1
+    assert result[0]["title"] == title

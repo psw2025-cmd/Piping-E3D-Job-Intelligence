@@ -269,12 +269,12 @@ def write_report(
         "",
         "## Other active roles — publication date not proven",
         "",
-        *table(active_unknown[:100]),
+        *table(active_unknown),
         "",
         "## Coverage observed in this run",
         "",
         f"- Countries: {', '.join(countries) if countries else 'None reported'}",
-        f"- Locations: {', '.join(locations[:100]) if locations else 'None reported'}",
+        f"- Locations: {', '.join(locations) if locations else 'None reported'}",
         "",
     ]
     output_md.parent.mkdir(parents=True, exist_ok=True)

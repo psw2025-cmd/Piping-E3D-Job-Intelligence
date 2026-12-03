@@ -59,7 +59,7 @@ def _build_summary(
         db_path,
         "SELECT company, title, location, published_at, match_score, priority, "
         "apply_url FROM jobs "
-        "ORDER BY match_score DESC, published_at DESC, company, title LIMIT 100",
+        "ORDER BY match_score DESC, published_at DESC, company, title",
     )
 
     run = runs[0] if runs else None
@@ -197,12 +197,17 @@ def _write_status_files(
         json.dumps(status, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+    all_jobs = [dict(row) for row in _query_rows(db_path, "SELECT * FROM jobs")]
+    config_dir = Path(__file__).resolve().parents[1] / "config"
     local_summary = write_shortlist(
-        [dict(row) for row in _query_rows(db_path, "SELECT * FROM jobs")],
+        all_jobs,
         output_dir,
-        Path(__file__).resolve().parents[1] / "config",
+        config_dir,
         collection_status=status.get("collection_status", "not_started"),
     )
+    from job_intelligence.regional_views import write_regional_views
+
+    write_regional_views(all_jobs, output_dir, config_dir)
     summary_text = local_summary + "\n" + _build_summary(db_path, status)
     (output_dir / "SUMMARY.md").write_text(summary_text, encoding="utf-8")
     return summary_text

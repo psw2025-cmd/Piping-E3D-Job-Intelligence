@@ -1,0 +1,960 @@
+sources:
+- id: auto-cenovus-energy-workday-89de3ca3a0
+  name: Cenovus Energy official Workday careers
+  type: workday
+  company: Cenovus Energy
+  base_url: https://cenovus.wd3.myworkdayjobs.com
+  tenant: cenovus
+  site: careers
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: &id001
+  - piping
+  - pipe layout
+  - plant layout
+  - plant design
+  - e3d
+  - aveva e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - pipe support
+  - piping stress
+  - piping materials
+  - 3d model
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-air-liquide-engineering-construction-workday-bb91edacc6
+  name: Air Liquide Engineering & Construction official Workday careers
+  type: workday
+  company: Air Liquide Engineering & Construction
+  base_url: https://airliquidehr.wd3.myworkdayjobs.com
+  tenant: airliquidehr
+  site: AirLiquideExternalCareer
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-airswift-holdings-limited-sitemap-1145f9124d
+  name: Airswift Holdings Limited official JobPosting sitemap
+  type: sitemap
+  company: Airswift Holdings Limited
+  url: https://www.airswift.com/sitemap.xml
+  allowed_domains:
+  - www.airswift.com
+  job_url_patterns:
+  - /job/
+  - /jobs/
+  - /career/
+  - /careers/
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 10
+  max_items: 0
+  max_sitemaps: 0
+  deny_on_robots_error: true
+- id: auto-cheniere-energy-inc-oracle-8e17f38538
+  name: Cheniere Energy, Inc. official Oracle HCM careers
+  type: oracle_hcm
+  company: Cheniere Energy, Inc.
+  base_url: https://hcgi.fa.us2.oraclecloud.com
+  site_number: CX_2
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 30
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 100
+- id: auto-chevron-sitemap-6606162d6f
+  name: Chevron official JobPosting sitemap
+  type: sitemap
+  company: Chevron
+  url: https://careers.chevron.com/sitemap.xml
+  allowed_domains:
+  - careers.chevron.com
+  job_url_patterns:
+  - /job/
+  - /jobs/
+  - /career/
+  - /careers/
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 10
+  max_items: 0
+  max_sitemaps: 0
+  deny_on_robots_error: true
+- id: auto-evonik-sitemap-b0f6020f3e
+  name: Evonik official JobPosting sitemap
+  type: sitemap
+  company: Evonik
+  url: https://www.evonik.com/en.sitemap.xml
+  allowed_domains:
+  - www.evonik.com
+  job_url_patterns:
+  - /job/
+  - /jobs/
+  - /career/
+  - /careers/
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 10
+  max_items: 0
+  max_sitemaps: 0
+  deny_on_robots_error: true
+- id: auto-hargrove-engineers-constructors-workday-eee4e39fd8
+  name: Hargrove Engineers & Constructors official Workday careers
+  type: workday
+  company: Hargrove Engineers & Constructors
+  base_url: https://hargroveepc.wd12.myworkdayjobs.com
+  tenant: hargroveepc
+  site: Hargrove_Careers
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-matchtech-sitemap-ba51b831e6
+  name: Matchtech official JobPosting sitemap
+  type: sitemap
+  company: Matchtech
+  url: https://www.matchtech.com/api/sitemap.xml
+  allowed_domains:
+  - www.matchtech.com
+  job_url_patterns:
+  - /job/
+  - /jobs/
+  - /career/
+  - /careers/
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 10
+  max_items: 0
+  max_sitemaps: 0
+  deny_on_robots_error: true
+- id: auto-nes-fircroft-sitemap-7899507c29
+  name: NES Fircroft official JobPosting sitemap
+  type: sitemap
+  company: NES Fircroft
+  url: https://www.nesfircroft.com/api/sitemap.xml
+  allowed_domains:
+  - www.nesfircroft.com
+  job_url_patterns:
+  - /job/
+  - /jobs/
+  - /career/
+  - /careers/
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 10
+  max_items: 0
+  max_sitemaps: 0
+  deny_on_robots_error: true
+- id: auto-orion-group-sitemap-493a10d1d1
+  name: Orion Group official JobPosting sitemap
+  type: sitemap
+  company: Orion Group
+  url: https://www.orionjobs.com/api/sitemap.xml
+  allowed_domains:
+  - www.orionjobs.com
+  job_url_patterns:
+  - /job/
+  - /jobs/
+  - /career/
+  - /careers/
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 10
+  max_items: 0
+  max_sitemaps: 0
+  deny_on_robots_error: true
+- id: auto-royal-ihc-workday-3d1f8768b2
+  name: Royal IHC official Workday careers
+  type: workday
+  company: Royal IHC
+  base_url: https://royalihc.wd103.myworkdayjobs.com
+  tenant: royalihc
+  site: External_Career
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-seatrium-workday-6c16fca561
+  name: Seatrium official Workday careers
+  type: workday
+  company: Seatrium
+  base_url: https://seatrium.wd3.myworkdayjobs.com
+  tenant: seatrium
+  site: SeatriumCareers
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-spencer-ogden-sitemap-b9191d22d3
+  name: Spencer Ogden official JobPosting sitemap
+  type: sitemap
+  company: Spencer Ogden
+  url: https://www.spencer-ogden.com/sitemap.xml
+  allowed_domains:
+  - www.spencer-ogden.com
+  job_url_patterns:
+  - /job/
+  - /jobs/
+  - /career/
+  - /careers/
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 10
+  max_items: 0
+  max_sitemaps: 0
+  deny_on_robots_error: true
+- id: auto-the-ladders-lever-2278bc4f54
+  name: The Ladders official Lever board
+  type: lever
+  company: The Ladders
+  site: ladders
+  region: global
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_items: 0
+  max_pages: 0
+  page_size: 100
+- id: auto-trs-staffing-solutions-sitemap-5914000c5e
+  name: TRS Staffing Solutions official JobPosting sitemap
+  type: sitemap
+  company: TRS Staffing Solutions
+  url: https://www.trsstaffing.com/sitemap.xml
+  allowed_domains:
+  - www.trsstaffing.com
+  job_url_patterns:
+  - /job/
+  - /jobs/
+  - /career/
+  - /careers/
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 10
+  max_items: 0
+  max_sitemaps: 0
+  deny_on_robots_error: true
+- id: auto-valaris-oracle-9cab0a004c
+  name: Valaris official Oracle HCM careers
+  type: oracle_hcm
+  company: Valaris
+  base_url: https://efqq.fa.us6.oraclecloud.com
+  site_number: CX_1008
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 30
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 100
+- id: auto-valmet-workday-566c9ea9a4
+  name: Valmet official Workday careers
+  type: workday
+  company: Valmet
+  base_url: https://valmet.wd103.myworkdayjobs.com
+  tenant: valmet
+  site: External
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-bloom-energy-workday-e84317ae59
+  name: Bloom Energy official Workday careers
+  type: workday
+  company: Bloom Energy
+  base_url: https://bloomenergy.wd1.myworkdayjobs.com
+  tenant: bloomenergy
+  site: BloomEnergyCareers
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-conocophillips-workday-5fbc70185e
+  name: ConocoPhillips official Workday careers
+  type: workday
+  company: ConocoPhillips
+  base_url: https://conocophillips.wd1.myworkdayjobs.com
+  tenant: conocophillips
+  site: External
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-deme-workday-1037abfc29
+  name: DEME official Workday careers
+  type: workday
+  company: DEME
+  base_url: https://demegroup.wd3.myworkdayjobs.com
+  tenant: demegroup
+  site: careers_external
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-enquest-workday-d906583323
+  name: EnQuest official Workday careers
+  type: workday
+  company: EnQuest
+  base_url: https://enquest.wd3.myworkdayjobs.com
+  tenant: enquest
+  site: Enquest_Careers
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-equinor-workday-38265d6a05
+  name: Equinor official Workday careers
+  type: workday
+  company: Equinor
+  base_url: https://equinor.wd3.myworkdayjobs.com
+  tenant: equinor
+  site: EQNR
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-fugro-workday-8ce037bf96
+  name: Fugro official Workday careers
+  type: workday
+  company: Fugro
+  base_url: https://fugro.wd3.myworkdayjobs.com
+  tenant: fugro
+  site: Careers
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-heidrick-struggles-workday-6332e4d113
+  name: Heidrick & Struggles official Workday careers
+  type: workday
+  company: Heidrick & Struggles
+  base_url: https://heidrick.wd1.myworkdayjobs.com
+  tenant: heidrick
+  site: heidrickandstruggles
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-occidental-petroleum-oxy-workday-260342969c
+  name: Occidental Petroleum (Oxy) official Workday careers
+  type: workday
+  company: Occidental Petroleum (Oxy)
+  base_url: https://oxy.wd5.myworkdayjobs.com
+  tenant: oxy
+  site: Corporate
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-oneok-workday-b324ef4e7a
+  name: ONEOK official Workday careers
+  type: workday
+  company: ONEOK
+  base_url: https://oneok.wd1.myworkdayjobs.com
+  tenant: oneok
+  site: ONEOK
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-ovintiv-workday-b45fe9d379
+  name: Ovintiv official Workday careers
+  type: workday
+  company: Ovintiv
+  base_url: https://ovintiv.wd3.myworkdayjobs.com
+  tenant: ovintiv
+  site: ovintivcareers
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-plug-power-workday-b55d39c31e
+  name: Plug Power official Workday careers
+  type: workday
+  company: Plug Power
+  base_url: https://plugpower.wd5.myworkdayjobs.com
+  tenant: plugpower
+  site: Plug_Power_Inc
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-rockwell-automation-workday-fdc52066d7
+  name: Rockwell Automation official Workday careers
+  type: workday
+  company: Rockwell Automation
+  base_url: https://rockwellautomation.wd1.myworkdayjobs.com
+  tenant: rockwellautomation
+  site: External_Rockwell_Automation
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-sandvik-workday-564b442cee
+  name: Sandvik official Workday careers
+  type: workday
+  company: Sandvik
+  base_url: https://sandvik.wd3.myworkdayjobs.com
+  tenant: sandvik
+  site: sandvik-jobs
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-seadrill-oracle-20df60edca
+  name: Seadrill official Oracle HCM careers
+  type: oracle_hcm
+  company: Seadrill
+  base_url: https://fa-eykz-saasfaprod1.fa.ocs.oraclecloud.com
+  site_number: CX_1
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 30
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 100
+- id: auto-shell-malaysia-workday-9a1eb084c8
+  name: Shell Malaysia official Workday careers
+  type: workday
+  company: Shell Malaysia
+  base_url: https://shell.wd3.myworkdayjobs.com
+  tenant: shell
+  site: ShellCareers
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-tc-energy-corporation-workday-3f791525f2
+  name: TC Energy Corporation official Workday careers
+  type: workday
+  company: TC Energy Corporation
+  base_url: https://tcenergy.wd3.myworkdayjobs.com
+  tenant: tcenergy
+  site: CAREER_SITE_TC
+  locale: en-US
+  search_terms:
+  - piping
+  - e3d
+  - pdms
+  - sp3d
+  - smart 3d
+  - smartplant 3d
+  - plant layout
+  - plant design
+  - pipe support
+  - piping stress
+  - 3d model
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 20
+  max_redirects: 3
+  pagination_repeat_action: stop_search_term
+- id: auto-teekay-oracle-ba55e4f2ad
+  name: Teekay official Oracle HCM careers
+  type: oracle_hcm
+  company: Teekay
+  base_url: https://eipv.fa.us6.oraclecloud.com
+  site_number: CX_2001
+  include_terms: *id001
+  location_terms: []
+  enabled: false
+  profile_filter: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 30
+  max_response_bytes: 5000000
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
+  page_size: 100
+- id: auto-ramboll-smartrecruiters-fcbfac7ffa
+  name: Ramboll official SmartRecruiters postings
+  type: smartrecruiters
+  company: Ramboll
+  company_identifier: Ramboll3
+  enabled: false
+  profile_filter: true
+  fetch_details: true
+  timeout_seconds: 30
+  rate_limit_per_minute: 20
+  max_items: 0
+  page_size: 100
+  max_pages: 0
+policy:
+  respect_robots_txt: true
+  skip_login_required_pages: true
+  bypass_captcha: false
+  use_rotating_proxies: false
+  retain_source_evidence: true

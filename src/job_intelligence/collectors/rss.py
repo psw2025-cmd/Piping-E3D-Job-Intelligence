@@ -29,9 +29,10 @@ def collect_rss(spec: SourceSpec, client: HttpClient) -> CollectionResult:
         raise ValueError(f"source {spec.source_id!r} RSS parse failed: {error}")
 
     default_location = str(spec.options.get("location", "")).strip()
-    max_items = spec.int_option("max_items", 500)
+    max_items = spec.limit_option("max_items", 0)
     jobs: list[JobRecord] = []
-    for entry in list(feed.entries)[:max_items]:
+    entries = list(feed.entries)
+    for entry in (entries if max_items is None else entries[:max_items]):
         title = str(entry.get("title", "")).strip()
         link = str(entry.get("link", "")).strip()
         if not title:

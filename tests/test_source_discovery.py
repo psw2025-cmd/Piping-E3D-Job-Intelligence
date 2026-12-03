@@ -161,3 +161,26 @@ def test_workday_ids_distinguish_multiple_sites_for_same_company(tmp_path: Path)
     )
     loaded = load_source_config(runtime_path)
     assert len(loaded.sources) == 2
+
+
+def test_detect_extended_ats_platforms_and_unlimited_defaults() -> None:
+    icims = detect_source("SSOE", "https://indcareers-ssoe.icims.com/jobs/search")
+    eightfold = detect_source("Worley", "https://worley.eightfold.ai/careers")
+    selectminds = detect_source(
+        "Petrofac", "https://petrofac.referrals.selectminds.com/latest-jobs"
+    )
+    workday = detect_source("KBR", "https://kbr.wd5.myworkdayjobs.com/en-US/KBR_Careers")
+
+    assert icims is not None and icims.platform == "icims"
+    assert eightfold is not None and eightfold.platform == "eightfold"
+    assert selectminds is not None and selectminds.platform == "selectminds"
+    assert workday is not None and workday.source["max_items"] == 0
+    assert workday.source["max_pages"] == 0
+    assert workday.source["max_scan_items"] == 0
+    assert "pipe support" in workday.source["search_terms"]
+
+
+def test_extract_candidate_urls_has_no_120_cap() -> None:
+    links = "".join(f'<a href="/jobs/{i}">Job {i}</a>' for i in range(150))
+    urls = extract_candidate_urls(f"<html><body>{links}</body></html>", "https://example.com")
+    assert len(urls) == 150

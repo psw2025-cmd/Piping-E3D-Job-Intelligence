@@ -4,68 +4,337 @@ locations:
     - Navi Mumbai
     - Thane
     - Pune
-    - Vadodara
-    - Chennai
-    - Bengaluru
-    - Hyderabad
-    - Delhi NCR
-    - Gurugram
-    - Noida
-    - Kolkata
     - Raigad
     - Panvel
     - Taloja
     - Uran
+    - Roha
+    - Mahad
+    - Nagothane
+    - Nashik
+    - Nagpur
+    - Aurangabad
+    - Ratnagiri
     - Maharashtra
+    - Vadodara
+    - Ahmedabad
+    - Surat
+    - Jamnagar
+    - Dahej
+    - Hazira
+    - Bharuch
+    - Ankleshwar
+    - Chennai
+    - Bengaluru
+    - Hyderabad
+    - Visakhapatnam
+    - Kakinada
+    - Delhi NCR
+    - Gurugram
+    - Noida
+    - Panipat
+    - Kolkata
+    - Haldia
+    - Kochi
+    - Mangaluru
+    - Paradip
+    - Bina
+    - Bathinda
+    - Numaligarh
+    - Jamshedpur
     - India
   gulf_middle_east:
     - United Arab Emirates
     - Abu Dhabi
     - Dubai
     - Sharjah
+    - Ruwais
     - Saudi Arabia
+    - Al Khobar
+    - Jubail
+    - Dammam
+    - Riyadh
+    - Yanbu
     - Qatar
+    - Doha
+    - Ras Laffan
     - Oman
+    - Muscat
+    - Sohar
+    - Duqm
     - Kuwait
+    - Kuwait City
+    - Ahmadi
     - Bahrain
+    - Manama
+    - Iraq
+    - Basra
+    - Baghdad
+    - Jordan
+    - Israel
+    - Iran
+    - Yemen
+    - Lebanon
+    - Syria
+    - Palestine
+    - Turkey
   europe_uk:
     - United Kingdom
+    - London
+    - Aberdeen
+    - Manchester
+    - Bristol
+    - Leatherhead
     - Europe
     - Norway
+    - Stavanger
+    - Oslo
+    - Bergen
     - Netherlands
+    - Rotterdam
+    - The Hague
+    - Amsterdam
     - France
+    - Paris
+    - Lyon
+    - Cadarache
     - Germany
+    - Frankfurt
+    - Munich
+    - Hamburg
     - Italy
+    - Milan
+    - Rome
     - Spain
+    - Madrid
+    - Barcelona
     - Belgium
+    - Antwerp
+    - Brussels
     - Sweden
     - Denmark
     - Finland
     - Poland
     - Romania
+    - Switzerland
+    - Austria
+    - Ireland
+    - Portugal
+    - Greece
+    - Czechia
+    - Hungary
+    - Slovakia
+    - Slovenia
+    - Croatia
+    - Serbia
+    - Bulgaria
+    - Ukraine
+    - Russia
+    - Belarus
+    - Estonia
+    - Latvia
+    - Lithuania
+    - Luxembourg
+    - Iceland
+    - Malta
+    - Cyprus
+    - Albania
+    - Andorra
+    - Bosnia and Herzegovina
+    - Liechtenstein
+    - Moldova
+    - Monaco
+    - Montenegro
+    - North Macedonia
+    - San Marino
+    - Vatican City
   americas:
     - Canada
+    - Calgary
+    - Edmonton
+    - Toronto
+    - Mississauga
+    - Montreal
+    - Vancouver
     - United States
     - USA
+    - Houston
+    - Baton Rouge
+    - New Orleans
+    - Pittsburgh
+    - Chicago
     - Mexico
+    - Mexico City
     - Brazil
+    - Rio de Janeiro
+    - Guyana
+    - Georgetown
+    - Suriname
+    - Trinidad and Tobago
+    - Colombia
+    - Argentina
+    - Chile
+    - Peru
+    - Ecuador
+    - Venezuela
+    - Bolivia
+    - Paraguay
+    - Uruguay
+    - Panama
+    - Costa Rica
+    - Guatemala
+    - Honduras
+    - El Salvador
+    - Nicaragua
+    - Belize
+    - Cuba
+    - Dominican Republic
+    - Haiti
+    - Jamaica
+    - Bahamas
+    - Barbados
+    - Antigua and Barbuda
+    - Dominica
+    - Grenada
+    - Saint Kitts and Nevis
+    - Saint Lucia
+    - Saint Vincent and the Grenadines
   asia_pacific:
     - Australia
+    - Perth
+    - Brisbane
+    - Melbourne
+    - Sydney
+    - Adelaide
+    - Darwin
+    - New Zealand
     - Singapore
     - Malaysia
+    - Kuala Lumpur
+    - Kerteh
+    - Miri
+    - Bintulu
     - Japan
+    - Tokyo
+    - Yokohama
     - South Korea
+    - Seoul
+    - Ulsan
+    - Geoje
+    - China
     - Indonesia
+    - Jakarta
+    - Batam
     - Thailand
+    - Bangkok
+    - Rayong
     - Vietnam
+    - Ho Chi Minh City
+    - Vung Tau
     - Philippines
+    - Manila
+    - Brunei
+    - Kazakhstan
+    - Atyrau
+    - Azerbaijan
+    - Baku
+    - Georgia
+    - Armenia
+    - Uzbekistan
+    - Turkmenistan
+    - Kyrgyzstan
+    - Tajikistan
+    - Bangladesh
+    - Sri Lanka
+    - Pakistan
+    - Nepal
+    - Bhutan
+    - Maldives
+    - Afghanistan
+    - Myanmar
+    - Cambodia
+    - Laos
+    - Mongolia
+    - North Korea
+    - Timor-Leste
+    - Papua New Guinea
+    - Fiji
+    - Kiribati
+    - Marshall Islands
+    - Micronesia
+    - Nauru
+    - Palau
+    - Samoa
+    - Solomon Islands
+    - Tonga
+    - Tuvalu
+    - Vanuatu
   africa:
     - Africa
     - South Africa
+    - Cape Town
+    - Johannesburg
+    - Durban
+    - Secunda
     - Nigeria
+    - Lagos
+    - Port Harcourt
     - Mozambique
+    - Maputo
     - Angola
+    - Luanda
     - Egypt
+    - Cairo
+    - Alexandria
+    - Algeria
+    - Libya
+    - Morocco
+    - Tunisia
+    - Ghana
+    - Kenya
+    - Tanzania
+    - Namibia
+    - Senegal
+    - Cameroon
+    - Equatorial Guinea
+    - Gabon
+    - Republic of the Congo
+    - Democratic Republic of the Congo
+    - Côte d'Ivoire
+    - Ethiopia
+    - Uganda
+    - Sudan
+    - South Sudan
+    - Mauritania
+    - Madagascar
+    - Mauritius
+    - Botswana
+    - Zambia
+    - Zimbabwe
+    - Benin
+    - Burkina Faso
+    - Burundi
+    - Cabo Verde
+    - Central African Republic
+    - Chad
+    - Comoros
+    - Djibouti
+    - Eritrea
+    - Eswatini
+    - Gambia
+    - Guinea
+    - Guinea-Bissau
+    - Lesotho
+    - Liberia
+    - Malawi
+    - Mali
+    - Niger
+    - Rwanda
+    - São Tomé and Príncipe
+    - Seychelles
+    - Sierra Leone
+    - Somalia
+    - Togo
   flexible:
     - Worldwide
     - Global
@@ -73,106 +342,644 @@ locations:
     - International Assignment
 
 location_aliases:
+  # Maharashtra & Mumbai Metropolitan Region
   Mumbai:
     country: India
-    aliases: [mumbai, bombay, vikhroli, powai, andheri, goregaon, bhandup, mulund, chembur]
+    aliases: [mumbai, bombay, vikhroli, powai, andheri, goregaon, bhandup, mulund, chembur, kanjurmarg, dadar, worli, bandra, kurla, ghatkopar, malad, kandivali, borivali, lower parel, nariman point, fort mumbai]
   Navi Mumbai:
     country: India
-    aliases: [navi mumbai, navi-mumbai, new mumbai, new bombay, navimumbai, airoli, ghansoli, rabale, mahape, vashi, sanpada, juinagar, nerul, cbd belapur, kopar khairane, koparkhairane, turbhe, kharghar]
+    aliases: [navi mumbai, navi-mumbai, new mumbai, new bombay, navimumbai, airoli, ghansoli, rabale, mahape, vashi, sanpada, juinagar, nerul, cbd belapur, belapur, kopar khairane, koparkhairane, turbhe, kharghar]
   Thane:
     country: India
-    aliases: [thane, thane west, thane east, wagle estate, ghodbunder]
+    aliases: [thane, thane west, thane east, wagle estate, ghodbunder, dombivli, kalyan, ambernath, badlapur, bhiwandi]
   Pune:
     country: India
-    aliases: [pune, poona]
+    aliases: [pune, poona, hinjewadi, pimpri, chinchwad, chakan, bhosari]
+  Raigad:
+    country: India
+    aliases: [raigad, alibag, pen]
+  Panvel:
+    country: India
+    aliases: [panvel, new panvel, kalamboli, kamothe]
+  Taloja:
+    country: India
+    aliases: [taloja, taloja midc]
+  Uran:
+    country: India
+    aliases: [uran, nhava sheva, jnpt]
+  Roha:
+    country: India
+    aliases: [roha, roha midc]
+  Mahad:
+    country: India
+    aliases: [mahad, mahad midc]
+  Nagothane:
+    country: India
+    aliases: [nagothane]
+  Nashik:
+    country: India
+    aliases: [nashik, nasik, sinnar]
+  Nagpur:
+    country: India
+    aliases: [nagpur, butibori]
+  Aurangabad:
+    country: India
+    aliases: [aurangabad, chhatrapati sambhajinagar, waluj]
+  Ratnagiri:
+    country: India
+    aliases: [ratnagiri, chiplun, lote parshuram]
+  Kolhapur:
+    country: India
+    aliases: [kolhapur]
+  Solapur:
+    country: India
+    aliases: [solapur]
+
+  # Gujarat
   Vadodara:
     country: India
     aliases: [vadodara, baroda]
+  Ahmedabad:
+    country: India
+    aliases: [ahmedabad, sanand]
+  Surat:
+    country: India
+    aliases: [surat]
+  Jamnagar:
+    country: India
+    aliases: [jamnagar, sika, motikhavdi]
+  Dahej:
+    country: India
+    aliases: [dahej]
+  Hazira:
+    country: India
+    aliases: [hazira]
+  Bharuch:
+    country: India
+    aliases: [bharuch]
+  Ankleshwar:
+    country: India
+    aliases: [ankleshwar]
+  Gandhinagar:
+    country: India
+    aliases: [gandhinagar]
+  Mundra:
+    country: India
+    aliases: [mundra, kutch, gandhidham, kandla]
+  Vapi:
+    country: India
+    aliases: [vapi]
+
+  # Rest of India (All Major EPC, Refinery, Power, Offshore & Industrial Cities)
   Chennai:
     country: India
-    aliases: [chennai, madras]
+    aliases: [chennai, madras, manali chennai, ennore, kalpakkam, sriperumbudur]
+  Coimbatore:
+    country: India
+    aliases: [coimbatore]
+  Tiruchirappalli:
+    country: India
+    aliases: [tiruchirappalli, trichy]
+  Cuddalore:
+    country: India
+    aliases: [cuddalore, neyveli]
+  Tuticorin:
+    country: India
+    aliases: [tuticorin, thoothukudi]
   Bengaluru:
     country: India
     aliases: [bengaluru, bangalore]
+  Mangaluru:
+    country: India
+    aliases: [mangaluru, mangalore]
+  Mysuru:
+    country: India
+    aliases: [mysuru, mysore]
+  Ballari:
+    country: India
+    aliases: [ballari, bellary, vijayanagar]
   Hyderabad:
     country: India
-    aliases: [hyderabad]
+    aliases: [hyderabad, secunderabad, patancheru]
+  Visakhapatnam:
+    country: India
+    aliases: [visakhapatnam, vizag]
+  Kakinada:
+    country: India
+    aliases: [kakinada]
+  Vijayawada:
+    country: India
+    aliases: [vijayawada]
   Delhi NCR:
     country: India
-    aliases: [delhi ncr, new delhi, delhi]
+    aliases: [delhi ncr, new delhi, delhi, ncr]
   Gurugram:
     country: India
-    aliases: [gurugram, gurgaon]
+    aliases: [gurugram, gurgaon, manesar]
   Noida:
     country: India
     aliases: [noida, greater noida]
+  Faridabad:
+    country: India
+    aliases: [faridabad]
+  Ghaziabad:
+    country: India
+    aliases: [ghaziabad]
+  Panipat:
+    country: India
+    aliases: [panipat]
   Kolkata:
     country: India
-    aliases: [kolkata, calcutta]
+    aliases: [kolkata, calcutta, salt lake, new town kolkata]
+  Haldia:
+    country: India
+    aliases: [haldia]
+  Durgapur:
+    country: India
+    aliases: [durgapur]
+  Kochi:
+    country: India
+    aliases: [kochi, cochin, ambalamugal]
+  Thiruvananthapuram:
+    country: India
+    aliases: [thiruvananthapuram, trivandrum]
+  Paradip:
+    country: India
+    aliases: [paradip, paradeep]
+  Bhubaneswar:
+    country: India
+    aliases: [bhubaneswar]
+  Rourkela:
+    country: India
+    aliases: [rourkela, angul, jharsuguda]
+  Bina:
+    country: India
+    aliases: [bina]
+  Bhopal:
+    country: India
+    aliases: [bhopal]
+  Indore:
+    country: India
+    aliases: [indore, pithampur]
+  Singrauli:
+    country: India
+    aliases: [singrauli]
+  Barmer:
+    country: India
+    aliases: [barmer, pachpadra]
+  Jaipur:
+    country: India
+    aliases: [jaipur]
+  Kota:
+    country: India
+    aliases: [kota, rawatbhata]
+  Bathinda:
+    country: India
+    aliases: [bathinda]
+  Numaligarh:
+    country: India
+    aliases: [numaligarh]
+  Guwahati:
+    country: India
+    aliases: [guwahati]
+  Dibrugarh:
+    country: India
+    aliases: [dibrugarh, duliajan, digboi]
+  Jamshedpur:
+    country: India
+    aliases: [jamshedpur]
+  Bokaro:
+    country: India
+    aliases: [bokaro]
+  Ranchi:
+    country: India
+    aliases: [ranchi, dhanbad, sindri]
+  Korba:
+    country: India
+    aliases: [korba, bhilai, raipur]
+  Barauni:
+    country: India
+    aliases: [barauni, patna]
+  Tarapur:
+    country: India
+    aliases: [tarapur, boisar]
+  Kakrapar:
+    country: India
+    aliases: [kakrapar]
+  Kudankulam:
+    country: India
+    aliases: [kudankulam]
+
+  # Gulf & Middle East
   Abu Dhabi:
     country: United Arab Emirates
-    aliases: [abu dhabi]
+    aliases: [abu dhabi, mussafah, ruwais, das island,habshan]
   Dubai:
     country: United Arab Emirates
-    aliases: [dubai]
+    aliases: [dubai, jebel ali]
   Sharjah:
     country: United Arab Emirates
-    aliases: [sharjah]
+    aliases: [sharjah, fujairah, ras al khaimah]
+  Al Khobar:
+    country: Saudi Arabia
+    aliases: [al khobar, khobar, dhahran]
+  Jubail:
+    country: Saudi Arabia
+    aliases: [jubail, al jubail]
+  Dammam:
+    country: Saudi Arabia
+    aliases: [dammam]
+  Riyadh:
+    country: Saudi Arabia
+    aliases: [riyadh]
+  Yanbu:
+    country: Saudi Arabia
+    aliases: [yanbu, jeddah, rabigh, neom]
   Doha:
     country: Qatar
-    aliases: [doha]
+    aliases: [doha, ras laffan, mesaieed]
   Muscat:
     country: Oman
-    aliases: [muscat]
+    aliases: [muscat, sohar, duqm, salalah]
   Kuwait City:
     country: Kuwait
-    aliases: [kuwait city]
+    aliases: [kuwait city, ahmadi, al ahmadi, shuaiba]
   Manama:
     country: Bahrain
-    aliases: [manama]
-  Singapore:
-    country: Singapore
-    aliases: [singapore]
-  Kuala Lumpur:
-    country: Malaysia
-    aliases: [kuala lumpur]
+    aliases: [manama, sitra]
+  Basra:
+    country: Iraq
+    aliases: [basra, baghdad, erbil]
+
+  # Europe & UK
   London:
     country: United Kingdom
     aliases: [london]
+  Aberdeen:
+    country: United Kingdom
+    aliases: [aberdeen]
+  Manchester:
+    country: United Kingdom
+    aliases: [manchester, warrington, birchwood]
+  Bristol:
+    country: United Kingdom
+    aliases: [bristol]
+  Leatherhead:
+    country: United Kingdom
+    aliases: [leatherhead, farnborough, reading, woking, guildford, birmingham, glasgow, edinburgh, newcastle, teesside]
+  Stavanger:
+    country: Norway
+    aliases: [stavanger]
+  Oslo:
+    country: Norway
+    aliases: [oslo, lysaker, fornebu]
+  Bergen:
+    country: Norway
+    aliases: [bergen, trondheim]
+  Rotterdam:
+    country: Netherlands
+    aliases: [rotterdam, schiedam]
+  The Hague:
+    country: Netherlands
+    aliases: [the hague, den haag, zoetermeer, delft, amsterdam, utrecht]
+  Paris:
+    country: France
+    aliases: [paris, la defense, rueil-malmaison]
+  Lyon:
+    country: France
+    aliases: [lyon, marseille, cadarache, saint-paul-lez-durance]
+  Frankfurt:
+    country: Germany
+    aliases: [frankfurt, munich, hamburg, cologne, dusseldorf, ludwigshafen, berlin, stuttgart]
+  Milan:
+    country: Italy
+    aliases: [milan, milano, rome, roma, fano, venice]
+  Madrid:
+    country: Spain
+    aliases: [madrid, barcelona, bilbao, tarragona]
+  Antwerp:
+    country: Belgium
+    aliases: [antwerp, antwerpen, brussels]
+  Baku:
+    country: Azerbaijan
+    aliases: [baku]
+  Atyrau:
+    country: Kazakhstan
+    aliases: [atyrau, tengiz, aksai, almaty, astana]
+
+  # Americas
+  Houston:
+    country: United States
+    aliases: [houston, the woodlands, katy, sugar land, baytown, beaumont, port arthur, corpus christi]
+  Baton Rouge:
+    country: United States
+    aliases: [baton rouge, new orleans, lake charles, port sulphur]
+  Pittsburgh:
+    country: United States
+    aliases: [pittsburgh, chicago, oak ridge, charlotte, atlanta, denver, san francisco, los angeles, bothell, newark, henderson]
   Calgary:
     country: Canada
     aliases: [calgary]
+  Edmonton:
+    country: Canada
+    aliases: [edmonton, fort mcmurray]
+  Toronto:
+    country: Canada
+    aliases: [toronto, mississauga, oakville, sarnia, montreal, vancouver]
+  Rio de Janeiro:
+    country: Brazil
+    aliases: [rio de janeiro, macae, sao paulo]
+  Mexico City:
+    country: Mexico
+    aliases: [mexico city, ciudad del carmen, villahermosa, monterrey]
+  Georgetown:
+    country: Guyana
+    aliases: [georgetown]
+
+  # Asia-Pacific
+  Singapore:
+    country: Singapore
+    aliases: [singapore, jurong]
+  Kuala Lumpur:
+    country: Malaysia
+    aliases: [kuala lumpur, cyberjaya, kerteh, miri, bintulu, johor bahru, pengerang, penang]
   Perth:
     country: Australia
     aliases: [perth]
+  Brisbane:
+    country: Australia
+    aliases: [brisbane, melbourne, sydney, adelaide, darwin, gladstone]
+  Tokyo:
+    country: Japan
+    aliases: [tokyo, yokohama, kawasaki, osaka, chiba]
+  Seoul:
+    country: South Korea
+    aliases: [seoul, ulsan, geoje, okpo, changwon]
+  Jakarta:
+    country: Indonesia
+    aliases: [jakarta, batam, balikpapan, surabaya]
+  Bangkok:
+    country: Thailand
+    aliases: [bangkok, rayong, map ta phut, laem chabang]
+  Ho Chi Minh City:
+    country: Vietnam
+    aliases: [ho chi minh city, vung tau, hanoi]
+  Manila:
+    country: Philippines
+    aliases: [manila, makati, cebu]
+
+  # Africa
+  Lagos:
+    country: Nigeria
+    aliases: [lagos, port harcourt, abuja]
+  Cairo:
+    country: Egypt
+    aliases: [cairo, alexandria]
+  Luanda:
+    country: Angola
+    aliases: [luanda]
+  Maputo:
+    country: Mozambique
+    aliases: [maputo, pemba, afungi]
+  Johannesburg:
+    country: South Africa
+    aliases: [johannesburg, cape town, durban, secunda, sasolburg]
 
 country_aliases:
-  India: [india]
-  United Arab Emirates: [united arab emirates, uae, emirates]
-  Saudi Arabia: [saudi arabia, ksa]
-  Qatar: [qatar]
-  Oman: [oman]
-  Kuwait: [kuwait]
-  Bahrain: [bahrain]
-  United Kingdom: [united kingdom, uk, great britain, england, scotland, wales]
-  Canada: [canada]
-  Australia: [australia]
-  Singapore: [singapore]
-  Malaysia: [malaysia]
-  Japan: [japan]
-  South Korea: [south korea, korea]
-  United States: [united states, usa, u.s.a.]
-  South Africa: [south africa]
-  Nigeria: [nigeria]
-  Mozambique: [mozambique]
+  # All 195 UN Countries + Indian States/UTs & Major National Subdivisions
+  Afghanistan: [afghanistan]
+  Albania: [albania]
+  Algeria: [algeria]
+  Andorra: [andorra]
   Angola: [angola]
+  Antigua and Barbuda: [antigua and barbuda]
+  Argentina: [argentina]
+  Armenia: [armenia]
+  Australia: [australia, western australia, queensland, new south wales, victoria, south australia, northern territory]
+  Austria: [austria]
+  Azerbaijan: [azerbaijan]
+  Bahamas: [bahamas]
+  Bahrain: [bahrain]
+  Bangladesh: [bangladesh]
+  Barbados: [barbados]
+  Belarus: [belarus]
+  Belgium: [belgium]
+  Belize: [belize]
+  Benin: [benin]
+  Bhutan: [bhutan]
+  Bolivia: [bolivia]
+  Bosnia and Herzegovina: [bosnia and herzegovina]
+  Botswana: [botswana]
+  Brazil: [brazil, brasil]
+  Brunei: [brunei, brunei darussalam]
+  Bulgaria: [bulgaria]
+  Burkina Faso: [burkina faso]
+  Burundi: [burundi]
+  Cabo Verde: [cabo verde, cape verde]
+  Cambodia: [cambodia]
+  Cameroon: [cameroon]
+  Canada: [canada, alberta, ontario, quebec, british columbia, saskatchewan]
+  Central African Republic: [central african republic]
+  Chad: [chad]
+  Chile: [chile]
+  China: [china]
+  Colombia: [colombia]
+  Comoros: [comoros]
+  Costa Rica: [costa rica]
+  Croatia: [croatia]
+  Cuba: [cuba]
+  Cyprus: [cyprus]
+  Czechia: [czechia, czech republic]
+  Côte d'Ivoire: [cote d'ivoire, côte d'ivoire, ivory coast]
+  Democratic Republic of the Congo: [democratic republic of the congo, dr congo, drc]
+  Denmark: [denmark]
+  Djibouti: [djibouti]
+  Dominica: [dominica]
+  Dominican Republic: [dominican republic]
+  Ecuador: [ecuador]
   Egypt: [egypt]
-  Norway: [norway]
-  Netherlands: [netherlands, holland]
+  El Salvador: [el salvador]
+  Equatorial Guinea: [equatorial guinea]
+  Eritrea: [eritrea]
+  Estonia: [estonia]
+  Eswatini: [eswatini, swaziland]
+  Ethiopia: [ethiopia]
+  Fiji: [fiji]
+  Finland: [finland]
   France: [france]
-  Germany: [germany]
-  Italy: [italy]
+  Gabon: [gabon]
+  Gambia: [gambia]
+  Georgia: [georgia]
+  Germany: [germany, deutschland]
+  Ghana: [ghana]
+  Greece: [greece]
+  Grenada: [grenada]
+  Guatemala: [guatemala]
+  Guinea: [guinea]
+  Guinea-Bissau: [guinea-bissau]
+  Guyana: [guyana]
+  Haiti: [haiti]
+  Honduras: [honduras]
+  Hungary: [hungary]
+  Iceland: [iceland]
+  India:
+    - india
+    - andhra pradesh
+    - arunachal pradesh
+    - assam
+    - bihar
+    - chhattisgarh
+    - goa
+    - gujarat
+    - haryana
+    - himachal pradesh
+    - jharkhand
+    - karnataka
+    - kerala
+    - madhya pradesh
+    - maharashtra
+    - manipur
+    - meghalaya
+    - mizoram
+    - nagaland
+    - odisha
+    - orissa
+    - punjab
+    - rajasthan
+    - sikkim
+    - tamil nadu
+    - telangana
+    - tripura
+    - uttar pradesh
+    - uttarakhand
+    - west bengal
+    - andaman and nicobar
+    - chandigarh
+    - dadra and nagar haveli
+    - daman and diu
+    - jammu and kashmir
+    - ladakh
+    - lakshadweep
+    - puducherry
+  Indonesia: [indonesia]
+  Iran: [iran]
+  Iraq: [iraq]
+  Ireland: [ireland]
+  Israel: [israel]
+  Italy: [italy, italia]
+  Jamaica: [jamaica]
+  Japan: [japan]
+  Jordan: [jordan]
+  Kazakhstan: [kazakhstan]
+  Kenya: [kenya]
+  Kiribati: [kiribati]
+  Kuwait: [kuwait]
+  Kyrgyzstan: [kyrgyzstan]
+  Laos: [laos]
+  Latvia: [latvia]
+  Lebanon: [lebanon]
+  Lesotho: [lesotho]
+  Liberia: [liberia]
+  Libya: [libya]
+  Liechtenstein: [liechtenstein]
+  Lithuania: [lithuania]
+  Luxembourg: [luxembourg]
+  Madagascar: [madagascar]
+  Malawi: [malawi]
+  Malaysia: [malaysia, sarawak, sabah, terengganu, johor, selangor]
+  Maldives: [maldives]
+  Mali: [mali]
+  Malta: [malta]
+  Marshall Islands: [marshall islands]
+  Mauritania: [mauritania]
+  Mauritius: [mauritius]
+  Mexico: [mexico]
+  Micronesia: [micronesia]
+  Moldova: [moldova]
+  Monaco: [monaco]
+  Mongolia: [mongolia]
+  Montenegro: [montenegro]
+  Morocco: [morocco]
+  Mozambique: [mozambique]
+  Myanmar: [myanmar, burma]
+  Namibia: [namibia]
+  Nauru: [nauru]
+  Nepal: [nepal]
+  Netherlands: [netherlands, holland]
+  New Zealand: [new zealand]
+  Nicaragua: [nicaragua]
+  Niger: [niger]
+  Nigeria: [nigeria]
+  North Korea: [north korea]
+  North Macedonia: [north macedonia]
+  Norway: [norway]
+  Oman: [oman]
+  Pakistan: [pakistan]
+  Palau: [palau]
+  Palestine: [palestine]
+  Panama: [panama]
+  Papua New Guinea: [papua new guinea]
+  Paraguay: [paraguay]
+  Peru: [peru]
+  Philippines: [philippines]
+  Poland: [poland]
+  Portugal: [portugal]
+  Qatar: [qatar]
+  Republic of the Congo: [republic of the congo, congo]
+  Romania: [romania]
+  Russia: [russia, russian federation]
+  Rwanda: [rwanda]
+  Saint Kitts and Nevis: [saint kitts and nevis]
+  Saint Lucia: [saint lucia]
+  Saint Vincent and the Grenadines: [saint vincent and the grenadines]
+  Samoa: [samoa]
+  San Marino: [san marino]
+  Saudi Arabia: [saudi arabia, ksa, eastern province, eastern region]
+  Senegal: [senegal]
+  Serbia: [serbia]
+  Seychelles: [seychelles]
+  Sierra Leone: [sierra leone]
+  Singapore: [singapore]
+  Slovakia: [slovakia]
+  Slovenia: [slovenia]
+  Solomon Islands: [solomon islands]
+  Somalia: [somalia]
+  South Africa: [south africa]
+  South Korea: [south korea, korea, republic of korea]
+  South Sudan: [south sudan]
   Spain: [spain]
+  Sri Lanka: [sri lanka]
+  Sudan: [sudan]
+  Suriname: [suriname]
+  Sweden: [sweden]
+  Switzerland: [switzerland]
+  Syria: [syria]
+  São Tomé and Príncipe: [sao tome and principe, são tomé and príncipe]
+  Tajikistan: [tajikistan]
+  Tanzania: [tanzania]
+  Thailand: [thailand]
+  Timor-Leste: [timor-leste, east timor]
+  Togo: [togo]
+  Tonga: [tonga]
+  Trinidad and Tobago: [trinidad and tobago]
+  Tunisia: [tunisia]
+  Turkey: [turkey, turkiye, türkiye]
+  Turkmenistan: [turkmenistan]
+  Tuvalu: [tuvalu]
+  Uganda: [uganda]
+  Ukraine: [ukraine]
+  United Arab Emirates: [united arab emirates, uae, emirates]
+  United Kingdom: [united kingdom, uk, great britain, england, scotland, wales, northern ireland]
+  United States: [united states, usa, u.s.a., united states of america, texas, louisiana, california, pennsylvania, illinois, tennessee, delaware, nevada, washington, florida, new jersey, new york]
+  Uruguay: [uruguay]
+  Uzbekistan: [uzbekistan]
+  Vanuatu: [vanuatu]
+  Vatican City: [vatican city, holy see]
+  Venezuela: [venezuela]
+  Vietnam: [vietnam, viet nam]
+  Yemen: [yemen]
+  Zambia: [zambia]
+  Zimbabwe: [zimbabwe]
 
 region_aliases:
   Europe: [europe, european union]

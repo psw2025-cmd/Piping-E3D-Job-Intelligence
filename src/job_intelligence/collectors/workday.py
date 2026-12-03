@@ -164,10 +164,10 @@ def collect_workday(spec: SourceSpec, client: HttpClient) -> CollectionResult:
     location_terms = spec.text_list_option("location_terms")
     del include_terms, location_terms
 
-    max_items = spec.int_option("max_items", 250)
-    max_scan_items = spec.int_option("max_scan_items", 3000)
+    max_items = spec.limit_option("max_items", 0)
+    max_scan_items = spec.limit_option("max_scan_items", 0)
     page_size = min(spec.int_option("page_size", 20), 100)
-    max_pages = spec.int_option("max_pages", 40)
+    max_pages = spec.limit_option("max_pages", 0)
     repeat_action = _text(
         spec.options.get("pagination_repeat_action", "fail")
     ).casefold()
@@ -187,13 +187,19 @@ def collect_workday(spec: SourceSpec, client: HttpClient) -> CollectionResult:
 
     for search_term in search_terms:
         offset = 0
-        while len(jobs) < max_items and scanned < max_scan_items:
-            if search_pages >= max_pages:
+        while (max_items is None or len(jobs) < max_items) and (
+            max_scan_items is None or scanned < max_scan_items
+        ):
+            if max_pages is not None and search_pages >= max_pages:
                 warnings.append(
                     f"Workday scan stopped at configured max_pages={max_pages}"
                 )
                 return CollectionResult(jobs=jobs, evidence=evidence, warnings=warnings)
-            requested = min(page_size, max_scan_items - scanned)
+            requested = (
+                page_size
+                if max_scan_items is None
+                else min(page_size, max_scan_items - scanned)
+            )
             response = client.post_json(
                 endpoint,
                 json_body={
@@ -281,14 +287,16 @@ def collect_workday(spec: SourceSpec, client: HttpClient) -> CollectionResult:
                 )
                 if job is not None:
                     jobs.append(job)
-                    if len(jobs) >= max_items:
+                    if max_items is not None and len(jobs) >= max_items:
                         break
 
             offset += len(rows)
             if (total and offset >= total) or len(rows) < requested:
                 break
 
-        if len(jobs) >= max_items or scanned >= max_scan_items:
+        if (max_items is not None and len(jobs) >= max_items) or (
+            max_scan_items is not None and scanned >= max_scan_items
+        ):
             break
 
     return CollectionResult(jobs=jobs, evidence=evidence, warnings=warnings)

@@ -14,8 +14,8 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 12
   max_response_bytes: 5000000
-  max_items: 20
-  max_pages: 1
+  max_items: 0
+  max_pages: 0
   max_redirects: 5
 - id: mcdermott_oracle
   name: McDermott official Oracle careers
@@ -44,9 +44,9 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 60
   max_response_bytes: 5000000
-  max_items: 300
-  max_scan_items: 5000
-  max_pages: 50
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
   page_size: 100
 - id: wood_oracle
   name: Wood official Oracle careers
@@ -61,9 +61,9 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 60
   max_response_bytes: 5000000
-  max_items: 300
-  max_scan_items: 5000
-  max_pages: 50
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
   page_size: 100
 - id: kbr_workday
   name: KBR official Workday careers
@@ -88,9 +88,9 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 30
   max_response_bytes: 5000000
-  max_items: 250
-  max_scan_items: 3000
-  max_pages: 40
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
   page_size: 20
   max_redirects: 3
   pagination_repeat_action: stop_search_term
@@ -117,9 +117,9 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 30
   max_response_bytes: 5000000
-  max_items: 250
-  max_scan_items: 3000
-  max_pages: 40
+  max_items: 0
+  max_scan_items: 0
+  max_pages: 0
   page_size: 20
   max_redirects: 3
   pagination_repeat_action: stop_search_term
@@ -128,7 +128,7 @@ sources:
   type: public_html
   company: Bechtel
   url: https://jobs.bechtel.com/us/en
-  max_pages: 1
+  max_pages: 0
   allowed_domains:
   - jobs.bechtel.com
   job_link_patterns:
@@ -146,7 +146,7 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 30
   max_response_bytes: 5000000
-  max_items: 250
+  max_items: 0
   max_redirects: 5
 - id: petrofac_latest_selectminds
   name: Petrofac official SelectMinds new jobs
@@ -170,8 +170,8 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 20
   max_response_bytes: 5000000
-  max_items: 150
-  max_pages: 1
+  max_items: 0
+  max_pages: 0
   max_redirects: 5
 - id: petrofac_hot_selectminds
   name: Petrofac official SelectMinds hot jobs
@@ -195,8 +195,8 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 20
   max_response_bytes: 5000000
-  max_items: 150
-  max_pages: 1
+  max_items: 0
+  max_pages: 0
   max_redirects: 5
 - id: petrofac_india_selectminds
   name: Petrofac official SelectMinds India opportunities
@@ -220,8 +220,8 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 20
   max_response_bytes: 5000000
-  max_items: 150
-  max_pages: 1
+  max_items: 0
+  max_pages: 0
   max_redirects: 5
 - id: npcil_public_notices
   name: NPCIL official opportunities and recruitment notices
@@ -258,8 +258,8 @@ sources:
   timeout_seconds: 30
   rate_limit_per_minute: 10
   max_response_bytes: 15000000
-  max_items: 5
-  max_pdf_pages: 10
+  max_items: 0
+  max_pdf_pages: 0
   max_redirects: 5
 - id: worley_eightfold_html
   name: Worley official Eightfold careers

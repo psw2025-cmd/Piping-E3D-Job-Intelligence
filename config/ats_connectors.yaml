@@ -12,13 +12,13 @@ connectors:
   - {platform: SmartRecruiters, source_type: smartrecruiters, implementation: native}
   - {platform: SAP SuccessFactors Jobs2Web, source_type: public_html, implementation: bounded public listing and detail crawler, active_examples: [Bechtel]}
   - {platform: SelectMinds, source_type: public_html, implementation: bounded public listing and detail crawler, active_examples: [Petrofac]}
-  - {platform: Eightfold, source_type: public_html, implementation: rendered public listing and detail crawler, staged_examples: [Worley, Fluor]}
+  - {platform: Eightfold, source_type: eightfold, implementation: native public search API connector, staged_examples: [Worley, Fluor]}
   - {platform: Phenom, source_type: public_html, implementation: bounded public listing and detail crawler}
   - {platform: iCIMS, source_type: public_html_or_documented_api, implementation: public portal HTML or authorized documented API}
   - {platform: Taleo, source_type: public_html_or_rss, implementation: public careersection pages, sitemap or feed}
   - {platform: Teamtailor, source_type: public_html_or_documented_api, implementation: public job pages or documented API}
-  - {platform: Workable, source_type: public_html_or_documented_api, implementation: public job pages or documented API}
-  - {platform: Ashby, source_type: public_html_or_documented_api, implementation: public job pages or documented API}
+  - {platform: Workable, source_type: workable, implementation: native public widget API connector}
+  - {platform: Ashby, source_type: ashby, implementation: native public job board API connector}
 fallback_order:
   - native documented public API
   - official XML, RSS or sitemap

@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 import yaml
 
 _SUPPORTED_TYPES = {
+    "ashby",
+    "eightfold",
     "greenhouse",
     "lever",
     "oracle_hcm",
@@ -18,6 +20,7 @@ _SUPPORTED_TYPES = {
     "smartrecruiters",
     "rss",
     "sitemap",
+    "workable",
     "workday",
 }
 _SOURCE_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{1,63}$")
@@ -71,6 +74,10 @@ class SourceSpec:
                 f"source {self.source_id!r} option {key!r} must be >= {minimum}"
             )
         return value
+
+    def limit_option(self, key: str, default: int = 0) -> int | None:
+        value = self.int_option(key, default, minimum=0)
+        return None if value == 0 else value
 
     def bool_option(self, key: str, default: bool) -> bool:
         value = self.options.get(key, default)
@@ -213,7 +220,7 @@ def _validate_public_notice(spec: SourceSpec) -> None:
     _validate_optional_text_list(spec, "exclude_notice_terms")
     spec.bool_option("include_followup_notices", False)
     spec.bool_option("deny_on_robots_error", True)
-    spec.int_option("max_pdf_pages", 40)
+    spec.limit_option("max_pdf_pages", 0)
 
 
 def _validate_https_origin(spec: SourceSpec, field: str) -> str:
@@ -236,7 +243,7 @@ def _validate_oracle_source(spec: SourceSpec) -> None:
         )
     spec.text_list_option("include_terms")
     spec.text_list_option("location_terms")
-    spec.int_option("max_scan_items", 2500)
+    spec.limit_option("max_scan_items", 0)
 
 
 def _validate_workday_source(spec: SourceSpec) -> None:
@@ -262,7 +269,7 @@ def _validate_workday_source(spec: SourceSpec) -> None:
             "fail or stop_search_term"
         )
     spec.int_option("page_size", 20)
-    spec.int_option("max_scan_items", 3000)
+    spec.limit_option("max_scan_items", 0)
 
 
 def _validate_source(spec: SourceSpec) -> None:
@@ -274,7 +281,16 @@ def _validate_source(spec: SourceSpec) -> None:
         raise ValueError(
             f"source {spec.source_id!r} has unsupported type {spec.source_type!r}"
         )
-    if spec.source_type == "greenhouse":
+    if spec.source_type == "ashby":
+        spec.require_text("board_name")
+    elif spec.source_type == "eightfold":
+        _validate_https_origin(spec, "base_url")
+        spec.require_text("domain")
+        _validate_optional_text_list(spec, "search_terms")
+        spec.int_option("page_size", 20)
+    elif spec.source_type == "workable":
+        spec.require_text("account")
+    elif spec.source_type == "greenhouse":
         spec.require_text("board_token")
     elif spec.source_type == "lever":
         spec.require_text("site")
@@ -298,13 +314,14 @@ def _validate_source(spec: SourceSpec) -> None:
         _validate_public_url(spec.require_text("url"), spec.source_id)
         if spec.source_type == "sitemap":
             spec.bool_option("deny_on_robots_error", True)
+            spec.limit_option("max_sitemaps", 0)
 
     if not spec.company:
         raise ValueError(f"source {spec.source_id!r} requires company")
     spec.int_option("timeout_seconds", 30)
     spec.int_option("rate_limit_per_minute", 30)
-    spec.int_option("max_items", 500)
-    spec.int_option("max_pages", 100)
+    spec.limit_option("max_items", 0)
+    spec.limit_option("max_pages", 0)
     spec.int_option("max_response_bytes", 15_000_000)
     spec.int_option("max_redirects", 5, minimum=0)
 

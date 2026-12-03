@@ -171,8 +171,8 @@ def collect_public_notice_adaptive(
     respect_robots_txt: bool = True,
 ) -> CollectionResult:
     listing_url = spec.require_text("url")
-    max_items = spec.int_option("max_items", 100)
-    max_pdf_pages = spec.int_option("max_pdf_pages", 40)
+    max_items = spec.limit_option("max_items", 0)
+    max_pdf_pages = spec.limit_option("max_pdf_pages", 0)
     robots = _RobotsCache(
         client,
         enabled=respect_robots_txt,
@@ -194,7 +194,7 @@ def collect_public_notice_adaptive(
     links = _extract_notice_links(listing_response.text, listing_response.url, spec)
     jobs = []
     warnings: list[str] = []
-    for notice in links[:max_items]:
+    for notice in (links if max_items is None else links[:max_items]):
         document_text = ""
         if not robots.can_fetch(notice.url):
             warnings.append(f"notice blocked by robots.txt; listing retained: {notice.url}")

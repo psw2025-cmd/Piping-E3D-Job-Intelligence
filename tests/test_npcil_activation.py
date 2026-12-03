@@ -21,8 +21,10 @@ def test_npcil_production_source_is_enabled_and_bounded() -> None:
     npcil = sources["npcil_public_notices"]
     assert npcil.enabled is True
     assert npcil.source_type == "public_notice"
-    assert npcil.int_option("max_items", 100) == 5
-    assert npcil.int_option("max_pdf_pages", 40) == 10
+    assert npcil.int_option("max_items", 0, minimum=0) == 0
+    assert npcil.int_option("max_pdf_pages", 0, minimum=0) == 0
+    assert npcil.limit_option("max_items", 0) is None
+    assert npcil.limit_option("max_pdf_pages", 0) is None
     assert npcil.int_option("rate_limit_per_minute", 30) <= 10
     assert npcil.bool_option("deny_on_robots_error", True) is True
 

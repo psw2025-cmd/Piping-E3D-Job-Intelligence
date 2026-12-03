@@ -44,6 +44,15 @@ KNOWN_ATS_HOST_TOKENS = (
     "smartrecruiters.com",
     "myworkdayjobs.com",
     "oraclecloud.com",
+    "icims.com",
+    "eightfold.ai",
+    "taleo.net",
+    "successfactors.com",
+    "jobs2web.com",
+    "ashbyhq.com",
+    "workable.com",
+    "teamtailor.com",
+    "selectminds.com",
 )
 
 JOB_URL_HINTS = ("/job/", "/jobs/", "/career/", "/careers/", "jobid=", "job_id=")
@@ -109,7 +118,7 @@ def detect_source(company: str, url: str) -> DiscoveryRecord | None:
                 "profile_filter": True,
                 "timeout_seconds": 30,
                 "rate_limit_per_minute": 20,
-                "max_items": 500,
+                "max_items": 0,
             },
         )
 
@@ -130,7 +139,8 @@ def detect_source(company: str, url: str) -> DiscoveryRecord | None:
                 "profile_filter": True,
                 "timeout_seconds": 30,
                 "rate_limit_per_minute": 20,
-                "max_items": 500,
+                "max_items": 0,
+                "max_pages": 0,
                 "page_size": 100,
             },
         )
@@ -152,9 +162,9 @@ def detect_source(company: str, url: str) -> DiscoveryRecord | None:
                 "fetch_details": True,
                 "timeout_seconds": 30,
                 "rate_limit_per_minute": 20,
-                "max_items": 400,
+                "max_items": 0,
                 "page_size": 100,
-                "max_pages": 20,
+                "max_pages": 0,
             },
         )
 
@@ -186,7 +196,19 @@ def detect_source(company: str, url: str) -> DiscoveryRecord | None:
                     "tenant": tenant,
                     "site": site,
                     "locale": locale,
-                    "search_terms": ["piping", "e3d", "pdms", "sp3d", "plant layout"],
+                    "search_terms": [
+                        "piping",
+                        "e3d",
+                        "pdms",
+                        "sp3d",
+                        "smart 3d",
+                        "smartplant 3d",
+                        "plant layout",
+                        "plant design",
+                        "pipe support",
+                        "piping stress",
+                        "3d model",
+                    ],
                     "include_terms": PIPING_TERMS,
                     "location_terms": [],
                     "enabled": True,
@@ -194,9 +216,9 @@ def detect_source(company: str, url: str) -> DiscoveryRecord | None:
                     "timeout_seconds": 30,
                     "rate_limit_per_minute": 20,
                     "max_response_bytes": 5_000_000,
-                    "max_items": 300,
-                    "max_scan_items": 3000,
-                    "max_pages": 40,
+                    "max_items": 0,
+                    "max_scan_items": 0,
+                    "max_pages": 0,
                     "page_size": 20,
                     "max_redirects": 3,
                     "pagination_repeat_action": "stop_search_term",
@@ -224,17 +246,128 @@ def detect_source(company: str, url: str) -> DiscoveryRecord | None:
                     "timeout_seconds": 30,
                     "rate_limit_per_minute": 30,
                     "max_response_bytes": 5_000_000,
-                    "max_items": 300,
-                    "max_scan_items": 5000,
-                    "max_pages": 50,
+                    "max_items": 0,
+                    "max_scan_items": 0,
+                    "max_pages": 0,
                     "page_size": 100,
+                },
+            )
+
+    if host == "jobs.ashbyhq.com" and parts:
+        board_name = parts[0]
+        return DiscoveryRecord(
+            company=company,
+            platform="ashby",
+            evidence_url=url,
+            source={
+                "id": _source_id(company, "ashby", board_name),
+                "name": f"{company} official Ashby job board",
+                "type": "ashby",
+                "company": company,
+                "board_name": board_name,
+                "enabled": True,
+                "profile_filter": True,
+                "timeout_seconds": 30,
+                "rate_limit_per_minute": 20,
+                "max_items": 0,
+            },
+        )
+
+    if host == "apply.workable.com" and parts:
+        account = parts[0]
+        return DiscoveryRecord(
+            company=company,
+            platform="workable",
+            evidence_url=url,
+            source={
+                "id": _source_id(company, "workable", account),
+                "name": f"{company} official Workable careers",
+                "type": "workable",
+                "company": company,
+                "account": account,
+                "enabled": True,
+                "profile_filter": True,
+                "timeout_seconds": 30,
+                "rate_limit_per_minute": 20,
+                "max_items": 0,
+            },
+        )
+
+    if host.endswith(".eightfold.ai"):
+        domain = host.split(".", 1)[0] + ".com"
+        return DiscoveryRecord(
+            company=company,
+            platform="eightfold",
+            evidence_url=url,
+            source={
+                "id": _source_id(company, "eightfold", host),
+                "name": f"{company} official Eightfold careers",
+                "type": "eightfold",
+                "company": company,
+                "base_url": f"https://{host}",
+                "domain": domain,
+                "search_terms": [
+                    "piping",
+                    "e3d",
+                    "pdms",
+                    "sp3d",
+                    "plant layout",
+                    "pipe support",
+                ],
+                "enabled": True,
+                "profile_filter": True,
+                "timeout_seconds": 30,
+                "rate_limit_per_minute": 20,
+                "max_items": 0,
+                "max_pages": 0,
+                "page_size": 20,
+            },
+        )
+
+    html_ats_patterns = (
+        (".referrals.selectminds.com", "selectminds", ["/jobs/"]),
+        (".icims.com", "icims", ["/jobs/"]),
+        (".taleo.net", "taleo", ["/careersection/", "jobdetail"]),
+        (".successfactors.com", "successfactors", ["/job/", "/career"]),
+        (".jobs2web.com", "successfactors", ["/job/"]),
+        (".teamtailor.com", "teamtailor", ["/jobs/"]),
+    )
+    for suffix, platform, link_patterns in html_ats_patterns:
+        if host == suffix or host.endswith(suffix):
+            return DiscoveryRecord(
+                company=company,
+                platform=platform,
+                evidence_url=url,
+                source={
+                    "id": _source_id(company, platform, f"{host}:{parsed.path}"),
+                    "name": f"{company} official {platform} careers",
+                    "type": "public_html",
+                    "company": company,
+                    "url": _origin(url) if suffix == "jobs.ashbyhq.com" else url,
+                    "allowed_domains": [host],
+                    "job_link_patterns": link_patterns,
+                    "anchor_text_patterns": PIPING_TERMS,
+                    "fetch_details": True,
+                    "deny_on_robots_error": True,
+                    "enabled": True,
+                    "profile_filter": True,
+                    "timeout_seconds": 30,
+                    "rate_limit_per_minute": 20,
+                    "max_response_bytes": 5_000_000,
+                    "max_items": 0,
+                    "max_pages": 0,
+                    "max_redirects": 5,
                 },
             )
 
     return None
 
 
-def extract_candidate_urls(html: str, base_url: str, limit: int = 120) -> list[str]:
+def extract_candidate_urls(
+    html: str,
+    base_url: str,
+    limit: int | None = None,
+) -> list[str]:
     soup = BeautifulSoup(html, "html.parser")
     output: list[str] = []
     seen: set[str] = set()
@@ -254,14 +387,20 @@ def extract_candidate_urls(html: str, base_url: str, limit: int = 120) -> list[s
         if normalized not in seen:
             seen.add(normalized)
             output.append(normalized)
-        if len(output) >= limit:
+        if limit is not None and len(output) >= limit:
             break
     return output
 
 
 def _source_identity(source: dict[str, Any]) -> tuple[str, str]:
     source_type = str(source.get("type", ""))
-    if source_type == "greenhouse":
+    if source_type == "ashby":
+        key = str(source.get("board_name", ""))
+    elif source_type == "workable":
+        key = str(source.get("account", ""))
+    elif source_type == "eightfold":
+        key = f"{source.get('base_url', '')}:{source.get('domain', '')}"
+    elif source_type == "greenhouse":
         key = str(source.get("board_token", ""))
     elif source_type == "lever":
         key = f"{source.get('region', 'global')}:{source.get('site', '')}"
@@ -302,7 +441,16 @@ def probe_record(record: DiscoveryRecord) -> DiscoveryRecord:
             rate_limit_per_minute=30,
             max_redirects=3,
         )
-        result = COLLECTORS[spec.source_type](spec, client)
+        if spec.source_type == "public_html":
+            from .collectors import collect_public_html
+
+            result = collect_public_html(spec, client)
+        elif spec.source_type == "sitemap":
+            from .collectors import collect_sitemap
+
+            result = collect_sitemap(spec, client)
+        else:
+            result = COLLECTORS[spec.source_type](spec, client)
         record.probe_status = "pass"
         record.probe_jobs = len(result.jobs)
         record.confidence = "verified_public_connector"
@@ -338,8 +486,8 @@ def discover_sitemap(
     seed_url: str,
     client: SafeHttpClient,
     *,
-    max_sitemaps: int = 4,
-    max_samples: int = 3,
+    max_sitemaps: int | None = None,
+    max_samples: int | None = 25,
 ) -> DiscoveryRecord | None:
     origin = _origin(seed_url)
     robots_url = f"{origin}/robots.txt"
@@ -360,11 +508,12 @@ def discover_sitemap(
     if not sitemap_candidates:
         sitemap_candidates.append(f"{origin}/sitemap.xml")
 
-    queue = list(dict.fromkeys(sitemap_candidates))[:max_sitemaps]
+    unique_candidates = list(dict.fromkeys(sitemap_candidates))
+    queue = unique_candidates if max_sitemaps is None else unique_candidates[:max_sitemaps]
     seen: set[str] = set()
     job_urls: list[str] = []
     root_sitemap = ""
-    while queue and len(seen) < max_sitemaps:
+    while queue and (max_sitemaps is None or len(seen) < max_sitemaps):
         sitemap_url = queue.pop(0)
         if sitemap_url in seen or urlsplit(sitemap_url).hostname != urlsplit(origin).hostname:
             continue
@@ -379,7 +528,10 @@ def discover_sitemap(
             continue
         root_sitemap = root_sitemap or sitemap_url
         if root_name == "sitemapindex":
-            queue.extend(urls[: max_sitemaps - len(seen)])
+            if max_sitemaps is None:
+                queue.extend(urls)
+            else:
+                queue.extend(urls[: max_sitemaps - len(seen)])
         elif root_name == "urlset":
             for value in urls:
                 lowered = value.lower()
@@ -398,7 +550,8 @@ def discover_sitemap(
         options={},
     )
     jobs_found = 0
-    for job_url in job_urls[:max_samples]:
+    sample_urls = job_urls if max_samples is None else job_urls[:max_samples]
+    for job_url in sample_urls:
         try:
             if not parser.can_fetch(DEFAULT_USER_AGENT, job_url):
                 continue
@@ -430,8 +583,8 @@ def discover_sitemap(
             "profile_filter": True,
             "timeout_seconds": 30,
             "rate_limit_per_minute": 10,
-            "max_items": 300,
-            "max_sitemaps": 20,
+            "max_items": 0,
+            "max_sitemaps": 0,
             "deny_on_robots_error": True,
         },
     )
@@ -453,11 +606,6 @@ def discover_registry(
         _source_identity(source)
         for source in existing_sources
         if isinstance(source, dict)
-    }
-    existing_companies = {
-        str(source.get("company", "")).strip().casefold()
-        for source in existing_sources
-        if isinstance(source, dict) and source.get("enabled", True)
     }
     records: list[DiscoveryRecord] = []
     seen_candidates: set[tuple[str, str]] = set()
@@ -496,11 +644,7 @@ def discover_registry(
             if record is None:
                 continue
             identity = _source_identity(record.source)
-            if (
-                identity in existing_identities
-                or identity in seen_candidates
-                or company.casefold() in existing_companies
-            ):
+            if identity in existing_identities or identity in seen_candidates:
                 continue
             seen_candidates.add(identity)
             records.append(probe_record(record))
@@ -510,11 +654,7 @@ def discover_registry(
             if sitemap_record is None:
                 continue
             identity = _source_identity(sitemap_record.source)
-            if (
-                identity not in existing_identities
-                and identity not in seen_candidates
-                and company.casefold() not in existing_companies
-            ):
+            if identity not in existing_identities and identity not in seen_candidates:
                 seen_candidates.add(identity)
                 records.append(sitemap_record)
 

@@ -166,10 +166,10 @@ def collect_oracle_hcm(spec: SourceSpec, client: HttpClient) -> CollectionResult
     base_url = spec.require_text("base_url").rstrip("/")
     site_number = spec.require_text("site_number")
     endpoint = f"{base_url}{_RESOURCE_PATH}"
-    max_items = spec.int_option("max_items", 200)
-    max_scan_items = spec.int_option("max_scan_items", 2500)
+    max_items = spec.limit_option("max_items", 0)
+    max_scan_items = spec.limit_option("max_scan_items", 0)
     page_size = min(spec.int_option("page_size", 100), 100)
-    max_pages = spec.int_option("max_pages", 30)
+    max_pages = spec.limit_option("max_pages", 0)
 
     jobs: list[JobRecord] = []
     evidence: list[EvidenceArtifact] = []
@@ -177,12 +177,18 @@ def collect_oracle_hcm(spec: SourceSpec, client: HttpClient) -> CollectionResult
     scanned = 0
     offset = 0
 
-    while len(jobs) < max_items and scanned < max_scan_items:
-        if len(evidence) >= max_pages:
+    while (max_items is None or len(jobs) < max_items) and (
+        max_scan_items is None or scanned < max_scan_items
+    ):
+        if max_pages is not None and len(evidence) >= max_pages:
             raise ValueError(
                 f"source {spec.source_id!r} exceeded max_pages={max_pages}"
             )
-        requested = min(page_size, max_scan_items - scanned)
+        requested = (
+            page_size
+            if max_scan_items is None
+            else min(page_size, max_scan_items - scanned)
+        )
         response = client.get(
             endpoint,
             params={
@@ -237,7 +243,7 @@ def collect_oracle_hcm(spec: SourceSpec, client: HttpClient) -> CollectionResult
             job = _job_from_row(spec, base_url, site_number, row)
             if job is not None:
                 jobs.append(job)
-                if len(jobs) >= max_items:
+                if max_items is not None and len(jobs) >= max_items:
                     break
         scanned += len(rows)
         offset += len(rows)

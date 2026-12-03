@@ -241,3 +241,84 @@ def test_smartrecruiters_rejects_repeated_full_pages() -> None:
         )
 
     assert len(client.calls) == 2
+
+
+def test_lever_unlimited_default_collects_all_pages() -> None:
+    url = "https://api.lever.co/v0/postings/example"
+    page1 = [
+        {
+            "id": str(index),
+            "text": f"Piping Engineer {index}",
+            "hostedUrl": f"https://jobs.lever.co/example/{index}",
+        }
+        for index in range(2)
+    ]
+    page2 = [
+        {
+            "id": "2",
+            "text": "Piping Engineer 2",
+            "hostedUrl": "https://jobs.lever.co/example/2",
+        }
+    ]
+    client = FakeClient({url: [response(url, page1), response(url, page2)]})
+
+    result = collect_lever(
+        source("lever", site="example", max_items=0, max_pages=0, page_size=2),
+        client,
+    )
+
+    assert len(result.jobs) == 3
+    assert len(client.calls) == 2
+
+
+def test_public_html_unlimited_pages_stops_when_no_new_links() -> None:
+    from job_intelligence.collectors.public_html import collect_public_html
+
+    page0 = "https://example.com/jobs?page=0"
+    page1 = "https://example.com/jobs?page=1"
+    job1 = "https://example.com/jobs/1"
+    robots = "https://example.com/robots.txt"
+    client = FakeClient(
+        {
+            robots: [response(robots, b"", "text/plain", 404)],
+            page0: [
+                response(
+                    page0,
+                    b'<a href="/jobs/1">Piping Designer</a>',
+                    "text/html",
+                )
+            ],
+            page1: [
+                response(
+                    page1,
+                    b"<html><body>No more jobs</body></html>",
+                    "text/html",
+                )
+            ],
+            job1: [
+                response(
+                    job1,
+                    b"<html><body><h1>Piping Designer</h1></body></html>",
+                    "text/html",
+                )
+            ],
+        }
+    )
+
+    result = collect_public_html(
+        source(
+            "public_html",
+            url=page0,
+            allowed_domains=["example.com"],
+            job_link_patterns=["/jobs/"],
+            page_url_template="https://example.com/jobs?page={page}",
+            page_start=0,
+            page_step=1,
+            max_pages=0,
+            max_items=0,
+        ),
+        client,
+    )
+
+    assert len(result.jobs) == 1
+    assert result.jobs[0].title == "Piping Designer"

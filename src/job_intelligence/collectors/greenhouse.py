@@ -15,9 +15,9 @@ def collect_greenhouse(spec: SourceSpec, client: HttpClient) -> CollectionResult
     if not isinstance(raw_jobs, list):
         raise ValueError(f"source {spec.source_id!r} returned invalid Greenhouse jobs data")
 
-    max_items = spec.int_option("max_items", 500)
+    max_items = spec.limit_option("max_items", 0)
     jobs: list[JobRecord] = []
-    for item in raw_jobs[:max_items]:
+    for item in (raw_jobs if max_items is None else raw_jobs[:max_items]):
         if not isinstance(item, dict):
             continue
         title = str(item.get("title", "")).strip()

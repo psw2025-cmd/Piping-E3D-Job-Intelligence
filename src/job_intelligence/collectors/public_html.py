@@ -146,19 +146,23 @@ def _matches_anchor_filters(
     return not (exclude_patterns and _matches_any(anchor_text, exclude_patterns))
 
 
-def _page_urls(spec: SourceSpec) -> list[str]:
+def _page_urls(spec: SourceSpec):
     base_url = spec.require_text("url")
     template = str(spec.options.get("page_url_template", "")).strip()
-    max_pages = spec.int_option("max_pages", 1)
+    max_pages = spec.limit_option("max_pages", 0)
     if not template:
-        return [base_url]
+        yield base_url
+        return
     if "{page}" not in template:
         raise ValueError(
             f"source {spec.source_id!r} page_url_template must contain '{{page}}'"
         )
     page = spec.int_option("page_start", 0, minimum=0)
     step = spec.int_option("page_step", 1)
-    return [template.format(page=page + index * step) for index in range(max_pages)]
+    index = 0
+    while max_pages is None or index < max_pages:
+        yield template.format(page=page + index * step)
+        index += 1
 
 
 def _extract_listing_links(
@@ -355,7 +359,8 @@ def collect_public_html(
         "exclude_anchor_text_patterns",
         spec.source_id,
     )
-    max_items = spec.int_option("max_items", 100)
+    max_pages = spec.limit_option("max_pages", 0)
+    max_items = spec.limit_option("max_items", 0)
     fetch_details = spec.bool_option("fetch_details", True)
     robots = _RobotsCache(
         client,
@@ -367,6 +372,7 @@ def collect_public_html(
     warnings: list[str] = []
     links: deque[_ListingLink] = deque()
     seen_links: set[str] = set()
+    seen_pages: set[bytes] = set()
     for page_url in _page_urls(spec):
         if not _is_allowed_url(page_url, domains):
             raise ValueError(
@@ -374,8 +380,14 @@ def collect_public_html(
             )
         if not robots.can_fetch(page_url):
             warnings.append(f"listing blocked by robots.txt: {page_url}")
+            if max_pages is None:
+                break
             continue
         response = client.get(page_url)
+        if max_pages is None:
+            if response.content in seen_pages:
+                break
+            seen_pages.add(response.content)
         evidence.append(
             EvidenceArtifact(
                 source_url=response.url,
@@ -394,18 +406,22 @@ def collect_public_html(
             anchor_required_patterns,
             anchor_exclude_patterns,
         )
+        added_on_page = 0
         for link in page_links:
             if link.url in seen_links:
                 continue
             seen_links.add(link.url)
             links.append(link)
-            if len(links) >= max_items:
+            added_on_page += 1
+            if max_items is not None and len(links) >= max_items:
                 break
-        if len(links) >= max_items:
+        if (max_pages is None and added_on_page == 0 and not page_links) or (
+            max_items is not None and len(links) >= max_items
+        ):
             break
 
     jobs: list[JobRecord] = []
-    while links and len(jobs) < max_items:
+    while links and (max_items is None or len(jobs) < max_items):
         link = links.popleft()
         listing_job = _listing_job(link, spec)
         if not fetch_details:
@@ -436,7 +452,6 @@ def collect_public_html(
                 suffix=".html",
             )
         )
-        remaining = max_items - len(jobs)
         detail_jobs = _parse_detail(
             response.text,
             response.url,
@@ -444,7 +459,11 @@ def collect_public_html(
             link.anchor_text,
         )
         if detail_jobs:
-            jobs.extend(detail_jobs[:remaining])
+            if max_items is None:
+                jobs.extend(detail_jobs)
+            else:
+                remaining = max_items - len(jobs)
+                jobs.extend(detail_jobs[:remaining])
         elif listing_job:
             jobs.append(listing_job)
             warnings.append(f"detail page unparseable; listing retained: {link.url}")

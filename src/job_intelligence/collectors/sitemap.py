@@ -91,8 +91,8 @@ def collect_sitemap(
 ) -> CollectionResult:
     root_url = spec.require_text("url")
     domains = _allowed_domains(spec)
-    max_items = spec.int_option("max_items", 300)
-    max_sitemaps = spec.int_option("max_sitemaps", 20)
+    max_items = spec.limit_option("max_items", 0)
+    max_sitemaps = spec.limit_option("max_sitemaps", 0)
     patterns_value = spec.options.get("job_url_patterns", [])
     patterns = (
         [str(value) for value in patterns_value]
@@ -111,7 +111,7 @@ def collect_sitemap(
     sitemap_queue = deque([root_url])
     seen_sitemaps: set[str] = set()
 
-    while sitemap_queue and len(seen_sitemaps) < max_sitemaps:
+    while sitemap_queue and (max_sitemaps is None or len(seen_sitemaps) < max_sitemaps):
         sitemap_url = sitemap_queue.popleft()
         if sitemap_url in seen_sitemaps or not _is_allowed_url(sitemap_url, domains):
             continue
@@ -146,18 +146,18 @@ def collect_sitemap(
                     and _matches_patterns(page_url, patterns)
                 ):
                     page_urls.append(page_url)
-                    if len(page_urls) >= max_items:
+                    if max_items is not None and len(page_urls) >= max_items:
                         break
         else:
             raise ValueError(
                 f"source {spec.source_id!r} returned unsupported sitemap root {root_name!r}"
             )
-        if len(page_urls) >= max_items:
+        if max_items is not None and len(page_urls) >= max_items:
             break
 
     jobs = []
-    for page_url in page_urls[:max_items]:
-        if len(jobs) >= max_items:
+    for page_url in (page_urls if max_items is None else page_urls[:max_items]):
+        if max_items is not None and len(jobs) >= max_items:
             break
         if not robots.can_fetch(page_url):
             continue
@@ -171,8 +171,11 @@ def collect_sitemap(
                 suffix=".html",
             )
         )
-        remaining = max_items - len(jobs)
         parsed_jobs = parse_job_postings(response.text, response.url, spec)
-        jobs.extend(parsed_jobs[:remaining])
+        if max_items is None:
+            jobs.extend(parsed_jobs)
+        else:
+            remaining = max_items - len(jobs)
+            jobs.extend(parsed_jobs[:remaining])
 
     return CollectionResult(jobs=jobs, evidence=evidence)

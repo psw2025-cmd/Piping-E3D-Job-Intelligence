@@ -1,0 +1,115 @@
+name: expansion-daily-collection
+
+on:
+  schedule:
+    - cron: "30 9,18 * * *"
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: expansion-daily-collection
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      has_enabled: ${{ steps.prep.outputs.has_enabled }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: python -m pip install --upgrade pip && pip install -e .
+
+      - name: Live-verify and stage expansion sources
+        id: prep
+        run: |
+          python scripts/promote_discovered_sources.py \
+            --live-verify \
+            --base-sources config/sources.yaml \
+            --output output/expansion/sources.expansion.yaml
+          python - <<'PY'
+          import os, yaml
+          from pathlib import Path
+          data = yaml.safe_load(Path("output/expansion/sources.expansion.yaml").read_text(encoding="utf-8")) or {}
+          enabled = [s for s in data.get("sources", []) if s.get("enabled")]
+          print(f"Verified enabled expansion sources: {len(enabled)}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"has_enabled={'true' if enabled else 'false'}\n")
+          PY
+
+      - name: Upload live-verified expansion config
+        if: steps.prep.outputs.has_enabled == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: expansion-sources-config
+          path: output/expansion/sources.expansion.yaml
+          retention-days: 3
+
+  collect:
+    needs: prepare
+    if: needs.prepare.outputs.has_enabled == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: python -m pip install --upgrade pip && pip install -e .
+
+      - name: Download verified expansion config
+        uses: actions/download-artifact@v7
+        with:
+          name: expansion-sources-config
+          path: output/expansion
+
+      - name: Collect expansion sources (quarantine lane)
+        continue-on-error: true
+        run: |
+          python scripts/run_cloud_daily.py \
+            --sources output/expansion/sources.expansion.yaml \
+            --output output/expansion/daily
+
+      - name: Publish expansion summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f output/expansion/daily/SUMMARY.md ]; then
+            cat output/expansion/daily/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload expansion job bundle
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: piping-e3d-expansion-${{ github.run_id }}
+          path: |
+            output/expansion/daily/SUMMARY.md
+            output/expansion/daily/MUMBAI_THANE_NAVI_MUMBAI.md
+            output/expansion/daily/MUMBAI_THANE_NAVI_MUMBAI.json
+            output/expansion/daily/INDIA_ALL_CITIES.md
+            output/expansion/daily/INDIA_ALL_CITIES.json
+            output/expansion/daily/GLOBAL_ALL_COUNTRIES.md
+            output/expansion/daily/GLOBAL_ALL_COUNTRIES.json
+            output/expansion/daily/Piping_E3D_Jobs.xlsx
+            output/expansion/daily/status.json
+            output/expansion/daily/Piping_E3D_Daily_Bundle.zip
+          retention-days: 14

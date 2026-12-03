@@ -61,6 +61,10 @@ jobs:
             output/daily/SUMMARY.md
             output/daily/MUMBAI_THANE_NAVI_MUMBAI.md
             output/daily/MUMBAI_THANE_NAVI_MUMBAI.json
+            output/daily/INDIA_ALL_CITIES.md
+            output/daily/INDIA_ALL_CITIES.json
+            output/daily/GLOBAL_ALL_COUNTRIES.md
+            output/daily/GLOBAL_ALL_COUNTRIES.json
             output/daily/status.json
             output/daily/run.log
             output/daily/Piping_E3D_Daily_Bundle.zip

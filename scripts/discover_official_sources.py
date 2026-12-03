@@ -49,7 +49,13 @@ def _bounded_probe(record: source_discovery.DiscoveryRecord):
     elif source_type == "lever":
         probe_source["page_size"] = 3
     if source_type == "workday":
-        probe_source["search_terms"] = ["piping"]
+        probe_source["search_terms"] = [
+            "piping",
+            "e3d",
+            "pdms",
+            "sp3d",
+            "plant layout",
+        ]
     record.source = probe_source
     result = _ORIGINAL_PROBE(record)
     if result.probe_status == "pass":

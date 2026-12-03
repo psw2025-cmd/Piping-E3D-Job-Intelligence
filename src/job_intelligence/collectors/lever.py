@@ -43,22 +43,22 @@ def collect_lever(spec: SourceSpec, client: HttpClient) -> CollectionResult:
     region = str(spec.options.get("region", "global")).strip().lower()
     host = "api.eu.lever.co" if region == "eu" else "api.lever.co"
     url = f"https://{host}/v0/postings/{site}"
-    max_items = spec.int_option("max_items", 500)
+    max_items = spec.limit_option("max_items", 0)
     page_size = min(spec.int_option("page_size", 100), 100)
-    default_max_pages = max(4, ((max_items + page_size - 1) // page_size) * 4)
-    max_pages = spec.int_option("max_pages", default_max_pages)
+    default_max_pages = 0 if max_items is None else max(4, ((max_items + page_size - 1) // page_size) * 4)
+    max_pages = spec.limit_option("max_pages", default_max_pages)
 
     jobs: list[JobRecord] = []
     evidence: list[EvidenceArtifact] = []
     seen_pages: set[str] = set()
     pages_fetched = 0
     skip = 0
-    while len(jobs) < max_items:
-        if pages_fetched >= max_pages:
+    while max_items is None or len(jobs) < max_items:
+        if max_pages is not None and pages_fetched >= max_pages:
             raise ValueError(
                 f"source {spec.source_id!r} exceeded max_pages={max_pages}"
             )
-        limit = min(page_size, max_items - len(jobs))
+        limit = page_size if max_items is None else min(page_size, max_items - len(jobs))
         response = client.get(
             url,
             params={"mode": "json", "skip": skip, "limit": limit},
@@ -87,7 +87,7 @@ def collect_lever(spec: SourceSpec, client: HttpClient) -> CollectionResult:
             break
 
         for raw in payload:
-            if len(jobs) >= max_items:
+            if max_items is not None and len(jobs) >= max_items:
                 break
             if not isinstance(raw, dict):
                 continue
@@ -129,7 +129,7 @@ def collect_lever(spec: SourceSpec, client: HttpClient) -> CollectionResult:
                 )
             )
 
-        if len(jobs) >= max_items or len(payload) < limit:
+        if (max_items is not None and len(jobs) >= max_items) or len(payload) < limit:
             break
         skip += len(payload)
 
